@@ -266,7 +266,10 @@
     if (!p) return;
     state.detailId = id;
 
-    $('#detailOverlay').style.setProperty('--related-ratio', p.ratio || 1);
+    const overlay = $('#detailOverlay');
+    overlay.classList.remove('is-wide', 'is-strip');
+    if (p.ratio >= 2.2) overlay.classList.add('is-strip');
+    else if (p.ratio >= 1.2) overlay.classList.add('is-wide');
 
     $('#detailImage').src = p.url;
     $('#detailImage').alt = p.title;
@@ -283,20 +286,24 @@
     const relatedRight = [...sameSeries, ...sameCat].slice(0, 4);
     const relatedBottom = PHOTOS.filter(x => x.id !== id && !relatedRight.includes(x)).slice(0, 12);
 
+    const isWideLayout = overlay.classList.contains('is-wide') || overlay.classList.contains('is-strip');
+    const rightList = isWideLayout ? [] : relatedRight;
+    const bottomList = isWideLayout ? [...relatedRight, ...relatedBottom].slice(0, 16) : relatedBottom;
+
     const rr = $('#detailRelatedRight');
     rr.innerHTML = '';
-    relatedRight.forEach(r => rr.appendChild(relatedCard(r)));
+    rightList.forEach(r => rr.appendChild(relatedCard(r)));
 
     const rb = $('#detailRelatedBottom');
     rb.innerHTML = '';
-    relatedBottom.forEach(r => rb.appendChild(relatedCard(r)));
+    bottomList.forEach(r => rb.appendChild(relatedCard(r)));
 
     const favBtn = $('#detailFavBtn');
     updateFavBtn(favBtn, id);
 
     $('#detailImage').dataset.photoId = id;
 
-    $('#detailOverlay').hidden = false;
+    overlay.hidden = false;
     document.body.style.overflow = 'hidden';
 
     if (push) {
@@ -313,7 +320,9 @@
         openDetail(p.id);
       }
     });
-    card.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
+    const img = el('img', { src: p.url, alt: p.title, loading: 'lazy' });
+    img.style.aspectRatio = p.ratio || 1;
+    card.appendChild(img);
     return card;
   }
 
@@ -459,36 +468,36 @@
   function setupAutoScroll() {
     const carousel = $('#featuredCarousel');
     const toggle = $('#autoScrollToggle');
+    if (!carousel || !toggle) return;
+
     let scrollDir = 1;
     let lastTs = 0;
-    let acc = 0;
-    const speed = 0.07; // px per ms
+    let pos = carousel.scrollLeft;
+    const speed = 0.065; // px per ms
 
-    if (carousel) carousel.style.scrollBehavior = 'auto';
-
-    function updateToggleUI() {
+    function syncToggle() {
       toggle.setAttribute('aria-pressed', state.autoScroll);
       toggle.innerHTML = state.autoScroll
-        ? `<span class="dot"></span> ⏸ Pause Auto-Scroll`
-        : `<span class="dot"></span> ▶ Play Auto-Scroll`;
+        ? '<span class="dot"></span> ⏸ Pause Auto-Scroll'
+        : '<span class="dot"></span> ▶ Resume Auto-Scroll';
     }
+    syncToggle();
 
     function tick(ts) {
       if (!lastTs) lastTs = ts;
-      const dt = Math.min(ts - lastTs, 50);
+      const dt = Math.min(ts - lastTs, 64);
       lastTs = ts;
 
-      if (state.autoScroll && carousel && document.visibilityState === 'visible') {
+      const current = carousel.scrollLeft;
+      if (Math.abs(current - pos) > 2) pos = current;
+
+      if (state.autoScroll && document.visibilityState === 'visible') {
         const maxScroll = carousel.scrollWidth - carousel.clientWidth;
         if (maxScroll > 4) {
-          acc += scrollDir * speed * dt;
-          if (Math.abs(acc) >= 1) {
-            const step = Math.trunc(acc);
-            acc -= step;
-            carousel.scrollLeft += step;
-          }
-          if (carousel.scrollLeft >= maxScroll - 2) scrollDir = -1;
-          if (carousel.scrollLeft <= 2) scrollDir = 1;
+          pos += scrollDir * speed * dt;
+          if (pos >= maxScroll) { pos = maxScroll; scrollDir = -1; }
+          if (pos <= 0) { pos = 0; scrollDir = 1; }
+          carousel.scrollLeft = pos;
         }
       }
       requestAnimationFrame(tick);
@@ -497,8 +506,9 @@
 
     toggle.addEventListener('click', () => {
       state.autoScroll = !state.autoScroll;
-      updateToggleUI();
+      syncToggle();
     });
+  }
 
     // Pause when user manually scrolls, allow toggling back on
     carousel.addEventListener('wheel', () => {
