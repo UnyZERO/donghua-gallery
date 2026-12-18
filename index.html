@@ -20,8 +20,8 @@
   <nav class="nav">
     <a href="#featured">Featured</a>
     <a href="#characters">Characters</a>
-    <a href="#gallery">Gallery</a>
     <a href="#series">Series</a>
+    <a href="#gallery">Gallery</a>
   </nav>
   <span class="header-note">AI-enhanced curation</span>
 </header>
@@ -47,7 +47,7 @@
           <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
         <input id="searchInput" class="search-input" type="text"
-               placeholder="Search series, characters, tags… (try “batle thouh the hevens”)"
+               placeholder="Search series, characters, tags… (try "batle thouh the hevens")"
                autocomplete="off" spellcheck="false">
         <button class="search-clear" id="searchClear" hidden aria-label="Clear search">×</button>
       </div>
@@ -138,7 +138,16 @@
     </div>
   </section>
 
-  <!-- ============ MASONRY GALLERY ============ -->
+  <!-- ============ SERIES POSTERS (moved ABOVE gallery) ============ -->
+  <section class="section series" id="series">
+    <div class="section-head">
+      <h2>Series <em>Posters</em></h2>
+      <p>Official-style posters from the series in this collection.</p>
+    </div>
+    <div class="poster-row" id="posterRow"></div>
+  </section>
+
+  <!-- ============ MASONRY GALLERY (unlimited scroll) ============ -->
   <section class="section gallery" id="gallery">
     <div class="section-layers" aria-hidden="true"></div>
     <div class="section-head">
@@ -148,15 +157,6 @@
     </div>
     <div class="masonry" id="masonry"></div>
     <div class="gallery-empty" id="galleryEmpty" hidden>No photos match your search.</div>
-  </section>
-
-  <!-- ============ SERIES POSTERS ============ -->
-  <section class="section series" id="series">
-    <div class="section-head">
-      <h2>Series <em>Posters</em></h2>
-      <p>Official-style posters from the series in this collection.</p>
-    </div>
-    <div class="poster-row" id="posterRow"></div>
   </section>
 
 </main>
@@ -171,8 +171,8 @@
       <h4>Navigate</h4>
       <a href="#featured">Featured</a>
       <a href="#characters">Characters</a>
-      <a href="#gallery">Gallery</a>
       <a href="#series">Series</a>
+      <a href="#gallery">Gallery</a>
     </div>
     <div>
       <h4>Tip</h4>
