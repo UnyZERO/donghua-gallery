@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heavens of Donghua — Photo Gallery</title>
+<meta name="description" content="Curated Donghua gallery — characters, creatures, scenes, cosplay & series posters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="#top">
+    <span class="logo-mark">✦</span>
+    <span>Heavens of <b>Donghua</b></span>
+  </a>
+  <nav class="nav">
+    <a href="#featured">Featured</a>
+    <a href="#characters">Characters</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#series">Series</a>
+  </nav>
+  <span class="header-note">AI-enhanced curation</span>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-cutout hero-cutout--left" aria-hidden="true">
+      <img src="https://picsum.photos/seed/herolef/700/1000" alt="">
+    </div>
+    <div class="hero-cutout hero-cutout--right" aria-hidden="true">
+      <img src="https://picsum.photos/seed/heroright/700/1000" alt="">
+    </div>
+
+    <div class="hero-inner">
+      <span class="eyebrow">✦ Curated Donghua Gallery</span>
+      <h1>Where <em>Donghua</em> comes alive.</h1>
+      <p class="lede">Characters, mythical creatures, scenes &amp; cosplay — a growing collection of Donghua art and posters.</p>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="searchInput" class="search-input" type="text"
+               placeholder="Search series, characters, tags… (try “batle thouh the hevens”)"
+               autocomplete="off" spellcheck="false">
+        <button class="search-clear" id="searchClear" hidden aria-label="Clear search">×</button>
+      </div>
+
+      <div class="hero-tags" id="heroTags"></div>
+
+      <div class="hero-stats">
+        <div><b id="statPhotos">0</b><span>Photos</span></div>
+        <div><b id="statSeries">0</b><span>Series</span></div>
+        <div><b>AI</b><span>Enhanced</span></div>
+      </div>
+    </div>
+
+    <!-- Green tree overlay (covers part of search bar, click-through) -->
+    <svg class="hero-tree" viewBox="0 0 700 500" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="treeGrad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2e8b57"/>
+          <stop offset="55%" stop-color="#3fae6a"/>
+          <stop offset="100%" stop-color="#7dd8a0" stop-opacity="0.75"/>
+        </linearGradient>
+      </defs>
+      <path d="M -30 500 C 60 450 110 400 140 340 C 170 280 190 240 230 195"
+            stroke="url(#treeGrad)" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <path d="M 140 340 C 190 328 230 298 260 248"
+            stroke="url(#treeGrad)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M 230 195 C 268 175 296 148 326 108"
+            stroke="url(#treeGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M 168 300 C 208 288 246 258 276 218"
+            stroke="url(#treeGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M 300 160 C 330 140 350 110 358 80"
+            stroke="url(#treeGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g fill="url(#treeGrad)" opacity="0.85">
+        <circle cx="260" cy="248" r="15"/>
+        <circle cx="230" cy="195" r="13"/>
+        <circle cx="326" cy="108" r="11"/>
+        <circle cx="276" cy="218" r="10"/>
+        <circle cx="358" cy="80" r="9"/>
+        <circle cx="140" cy="340" r="12"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- ============ FEATURED CAROUSEL ============ -->
+  <section class="section featured" id="featured">
+    <div class="section-layers" aria-hidden="true"></div>
+    <div class="section-head">
+      <h2>Featured <em>Flames</em></h2>
+      <button class="autoscroll-toggle" id="autoScrollToggle" aria-pressed="true">
+        <span class="dot"></span> Auto-scroll: On
+      </button>
+    </div>
+    <div class="carousel" id="featuredCarousel"></div>
+  </section>
+
+  <!-- ============ CHARACTERS ============ -->
+  <section class="section characters" id="characters">
+    <div class="section-layers" aria-hidden="true"></div>
+    <div class="section-head">
+      <h2>Characters that <em>break the frame</em></h2>
+      <p>Hover a portrait — they step out of their frame.</p>
+    </div>
+    <div class="character-grid" id="characterGrid"></div>
+  </section>
+
+  <!-- ============ CUTOUT PARALLAX SECTION ============ -->
+  <section class="section cutout-section">
+    <div class="cutout-row cutout-row--left" data-parallax="0.25">
+      <div class="cutout-art" aria-hidden="true">🐉</div>
+      <div class="cutout-copy">
+        <h3>Spirits of the <em>Heavens</em></h3>
+        <p>Mythical beasts roam every corner of the Donghua world — serpents that split mountains, phoenixes that reignite the sky, and foxes with nine burning tails.</p>
+      </div>
+    </div>
+    <div class="cutout-row cutout-row--right" data-parallax="-0.25">
+      <div class="cutout-copy">
+        <h3>Legends in <em>Every Frame</em></h3>
+        <p>Each scroll reveals another creature, another cultivator, another slice of a world that never stops growing.</p>
+      </div>
+      <div class="cutout-art" aria-hidden="true">🔥</div>
+    </div>
+    <div class="cutout-row cutout-row--left" data-parallax="0.3">
+      <div class="cutout-art" aria-hidden="true">🦊</div>
+      <div class="cutout-copy">
+        <h3>The <em>Nine-Tailed</em> Realm</h3>
+        <p>Spirit beasts, sacred guardians, and ancient entities — all collected here, from flame wolves to the Vermilion Bird.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MASONRY GALLERY ============ -->
+  <section class="section gallery" id="gallery">
+    <div class="section-layers" aria-hidden="true"></div>
+    <div class="section-head">
+      <h2>The <em>Gallery</em></h2>
+      <p class="gallery-note">Includes AI-generated Donghua artwork &amp; cosplay.</p>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="masonry" id="masonry"></div>
+    <div class="gallery-empty" id="galleryEmpty" hidden>No photos match your search.</div>
+  </section>
+
+  <!-- ============ SERIES POSTERS ============ -->
+  <section class="section series" id="series">
+    <div class="section-head">
+      <h2>Series <em>Posters</em></h2>
+      <p>Official-style posters from the series in this collection.</p>
+    </div>
+    <div class="poster-row" id="posterRow"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h4>✦ Heavens of Donghua</h4>
+      <p>A fan-curated Donghua gallery. Some images are AI-generated or AI-enhanced.</p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <a href="#featured">Featured</a>
+      <a href="#characters">Characters</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#series">Series</a>
+    </div>
+    <div>
+      <h4>Tip</h4>
+      <p>Right-click any photo to copy, download, or save to favorites.</p>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© <span id="year"></span> Heavens of Donghua</span>
+    <span>Made with ♥ for Donghua fans</span>
+  </div>
+</footer>
+
+<!-- ============ DETAIL OVERLAY (Pinterest-style) ============ -->
+<div class="detail-overlay" id="detailOverlay" hidden>
+  <div class="detail-content">
+    <button class="detail-close" id="detailClose" aria-label="Close">×</button>
+
+    <div class="detail-main">
+      <div class="detail-image-wrap">
+        <img class="detail-image" id="detailImage" alt="">
+      </div>
+      <div class="detail-info">
+        <h2 id="detailTitle"></h2>
+        <p class="detail-series" id="detailSeries"></p>
+        <p class="detail-desc" id="detailDesc"></p>
+        <div class="detail-tags" id="detailTags"></div>
+        <div class="detail-actions">
+          <button data-action="copy" class="btn btn-ghost">⧉ Copy</button>
+          <button data-action="download" class="btn btn-ghost">⤓ Download</button>
+          <button data-action="favorite" class="btn btn-rose" id="detailFavBtn">♡ Save</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="detail-related-right">
+      <h3>More like this</h3>
+      <div id="detailRelatedRight"></div>
+    </aside>
+
+    <div class="detail-related-bottom">
+      <h3>Explore more</h3>
+      <div class="detail-related-grid" id="detailRelatedBottom"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONTEXT MENU ============ -->
+<div class="context-menu" id="contextMenu" hidden>
+  <button data-action="copy">⧉ Copy Image</button>
+  <button data-action="download">⤓ Download Image</button>
+  <button data-action="favorite">♡ Save to Favorites</button>
+  <button data-action="open">↗ Open Details</button>
+  <hr>
+  <button data-action="share">⇪ Share Link</button>
+  <button data-action="info">ⓘ Info</button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
