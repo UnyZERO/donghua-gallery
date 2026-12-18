@@ -266,6 +266,8 @@
     if (!p) return;
     state.detailId = id;
 
+    $('#detailOverlay').style.setProperty('--related-ratio', p.ratio || 1);
+
     $('#detailImage').src = p.url;
     $('#detailImage').alt = p.title;
     $('#detailTitle').textContent = p.title;
@@ -276,7 +278,6 @@
     tagsWrap.innerHTML = '';
     (p.tags || []).forEach(t => tagsWrap.appendChild(el('span', { text: '#' + t })));
 
-    // Related by same series (fallback: same category)
     const sameSeries = PHOTOS.filter(x => x.id !== id && x.series === p.series);
     const sameCat = PHOTOS.filter(x => x.id !== id && x.category === p.category && x.series !== p.series);
     const relatedRight = [...sameSeries, ...sameCat].slice(0, 4);
@@ -290,11 +291,9 @@
     rb.innerHTML = '';
     relatedBottom.forEach(r => rb.appendChild(relatedCard(r)));
 
-    // Favorite button state
     const favBtn = $('#detailFavBtn');
     updateFavBtn(favBtn, id);
 
-    // Mark image elements with photo id for context menu
     $('#detailImage').dataset.photoId = id;
 
     $('#detailOverlay').hidden = false;
@@ -462,19 +461,35 @@
     const toggle = $('#autoScrollToggle');
     let scrollDir = 1;
     let lastTs = 0;
-    const speed = 0.12; // px per ms
+    let acc = 0;
+    const speed = 0.07; // px per ms
+
+    if (carousel) carousel.style.scrollBehavior = 'auto';
+
+    function updateToggleUI() {
+      toggle.setAttribute('aria-pressed', state.autoScroll);
+      toggle.innerHTML = state.autoScroll
+        ? `<span class="dot"></span> ⏸ Pause Auto-Scroll`
+        : `<span class="dot"></span> ▶ Play Auto-Scroll`;
+    }
 
     function tick(ts) {
-      if (state.autoScroll && carousel) {
-        const dt = ts - lastTs;
-        lastTs = ts;
-        if (document.visibilityState === 'visible') {
-          carousel.scrollLeft += scrollDir * speed * dt;
-          if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 2) scrollDir = -1;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(ts - lastTs, 50);
+      lastTs = ts;
+
+      if (state.autoScroll && carousel && document.visibilityState === 'visible') {
+        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+        if (maxScroll > 4) {
+          acc += scrollDir * speed * dt;
+          if (Math.abs(acc) >= 1) {
+            const step = Math.trunc(acc);
+            acc -= step;
+            carousel.scrollLeft += step;
+          }
+          if (carousel.scrollLeft >= maxScroll - 2) scrollDir = -1;
           if (carousel.scrollLeft <= 2) scrollDir = 1;
         }
-      } else {
-        lastTs = ts;
       }
       requestAnimationFrame(tick);
     }
@@ -482,22 +497,20 @@
 
     toggle.addEventListener('click', () => {
       state.autoScroll = !state.autoScroll;
-      toggle.setAttribute('aria-pressed', state.autoScroll);
-      toggle.innerHTML = `<span class="dot"></span> Auto-scroll: ${state.autoScroll ? 'On' : 'Off'}`;
+      updateToggleUI();
     });
 
-    // Pause on user interaction
-    let userPauseTimer;
+    // Pause when user manually scrolls, allow toggling back on
     carousel.addEventListener('wheel', () => {
-      const wasOn = state.autoScroll;
-      if (!wasOn) return;
+      if (!state.autoScroll) return;
       state.autoScroll = false;
-      toggle.setAttribute('aria-pressed', 'false');
-      toggle.innerHTML = `<span class="dot"></span> Auto-scroll: Off`;
-      clearTimeout(userPauseTimer);
-      userPauseTimer = setTimeout(() => {
-        // don't auto-resume — user chose to stop
-      }, 1000);
+      updateToggleUI();
+    }, { passive: true });
+
+    carousel.addEventListener('touchstart', () => {
+      if (!state.autoScroll) return;
+      state.autoScroll = false;
+      updateToggleUI();
     }, { passive: true });
   }
 
