@@ -2,8 +2,8 @@
   'use strict';
 
   const DATA = window.DONGHUA_DATA || { photos: [], series: [] };
-  const PHOTOS = DATA.photos || [];
-  const SERIES = DATA.series || [];
+  const PHOTOS = DATA.photos;
+  const SERIES = DATA.series;
 
   const $  = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -16,6 +16,7 @@
     favorites: loadFavorites()
   };
 
+  // ---------- Favorites (localStorage, graceful) ----------
   function loadFavorites() {
     try { return new Set(JSON.parse(localStorage.getItem('hd_favorites') || '[]')); }
     catch { return new Set(); }
@@ -25,6 +26,7 @@
     catch {}
   }
 
+  // ---------- Utility ----------
   const byId = (id) => PHOTOS.find(p => p.id === id);
   const byCategory = (cat) => cat === 'all' ? PHOTOS : PHOTOS.filter(p => p.category === cat);
 
@@ -98,7 +100,6 @@
   let toastTimer;
   function toast(msg) {
     const t = $('#toast');
-    if (!t) return;
     t.textContent = msg;
     t.hidden = false;
     requestAnimationFrame(() => t.classList.add('show'));
@@ -112,9 +113,8 @@
   // ---------- Render: Hero tags ----------
   function renderHeroTags() {
     const wrap = $('#heroTags');
-    if (!wrap) return;
     wrap.innerHTML = '';
-    const popular = ['Battle Through the Heavens', 'Soul Land', 'Perfect World', 'Cosplay', 'Poster'];
+    const popular = ['Tale of Herding Gods', 'Beyond Time', 'One Slash Through the Heavens', 'Battle Through the Heavens', 'Poster'];
     popular.forEach(label => {
       wrap.appendChild(el('button', {
         class: 'chip',
@@ -133,16 +133,13 @@
 
   // ---------- Render: Stats ----------
   function renderStats() {
-    const pEl = $('#statPhotos');
-    const sEl = $('#statSeries');
-    if (pEl) pEl.textContent = PHOTOS.length;
-    if (sEl) sEl.textContent = SERIES.length;
+    $('#statPhotos').textContent = PHOTOS.length;
+    $('#statSeries').textContent = SERIES.length;
   }
 
   // ---------- Render: Featured carousel ----------
   function renderFeatured() {
     const carousel = $('#featuredCarousel');
-    if (!carousel) return;
     carousel.innerHTML = '';
     const featured = PHOTOS.filter(p => p.category === 'character' || p.category === 'random').slice(0, 10);
     featured.forEach(p => {
@@ -154,7 +151,7 @@
       card.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
       card.appendChild(el('div', {
         class: 'carousel-card__label',
-        html: `${escapeHtml(p.title)}<small>${escapeHtml(p.series)}</small>`
+        html: `${p.title}<small>${p.series}</small>`
       }));
       carousel.appendChild(card);
     });
@@ -163,7 +160,6 @@
   // ---------- Render: Characters ----------
   function renderCharacters() {
     const grid = $('#characterGrid');
-    if (!grid) return;
     grid.innerHTML = '';
     const chars = PHOTOS.filter(p => p.category === 'character');
     chars.forEach(p => {
@@ -185,17 +181,16 @@
   function renderGallery() {
     const masonry = $('#masonry');
     const empty = $('#galleryEmpty');
-    if (!masonry) return;
     masonry.innerHTML = '';
 
     let list = byCategory(state.category);
     list = searchPhotos(state.query, list);
 
     if (!list.length) {
-      if (empty) empty.hidden = false;
+      empty.hidden = false;
       return;
     }
-    if (empty) empty.hidden = true;
+    empty.hidden = true;
 
     list.forEach(p => {
       const item = el('div', {
@@ -203,8 +198,7 @@
         'data-photo-id': p.id,
         onclick: () => openDetail(p.id)
       });
-<<<<<<< HEAD
-      item.style.aspectRatio = p.ratio || 1;
+      item.style.aspectRatio = p.ratio;
 
       const img = el('img', { src: p.url, alt: p.title, loading: 'lazy' });
       img.addEventListener('load', () => {
@@ -214,10 +208,6 @@
       });
 
       item.appendChild(img);
-=======
-      item.style.aspectRatio = p.ratio;
-      item.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
->>>>>>> parent of bb56dd3 (Modify popular tags and enhance image aspect ratio)
       item.appendChild(el('span', { class: 'masonry-item__cat', text: p.category }));
       item.appendChild(el('div', {
         class: 'masonry-item__overlay',
@@ -230,7 +220,6 @@
   // ---------- Render: Filters ----------
   function renderFilters() {
     const filters = $('#filters');
-    if (!filters) return;
     filters.innerHTML = '';
     const cats = ['all', 'random', 'character', 'poster'];
     cats.forEach(cat => {
@@ -251,7 +240,6 @@
   // ---------- Render: Series posters ----------
   function renderPosters() {
     const row = $('#posterRow');
-    if (!row) return;
     row.innerHTML = '';
     const posters = PHOTOS.filter(p => p.category === 'poster');
     posters.forEach(p => {
@@ -273,32 +261,13 @@
   }
 
   // ---------- Detail overlay ----------
-  function applyDetailLayoutByRatio(ar) {
-    const overlay = $('#detailOverlay');
-    if (!overlay) return;
-    overlay.classList.remove('is-wide', 'is-strip');
-    if (ar >= 2.2) overlay.classList.add('is-strip');
-    else if (ar >= 1.2) overlay.classList.add('is-wide');
-  }
-
   function openDetail(id, push = true) {
     const p = byId(id);
     if (!p) return;
     state.detailId = id;
 
-    const overlay = $('#detailOverlay');
-    applyDetailLayoutByRatio(p.ratio || 1);
-
-    const detailImg = $('#detailImage');
-    detailImg.src = p.url;
-    detailImg.alt = p.title;
-    detailImg.onload = () => {
-      if (detailImg.naturalWidth && detailImg.naturalHeight) {
-        applyDetailLayoutByRatio(detailImg.naturalWidth / detailImg.naturalHeight);
-      }
-    };
-    detailImg.dataset.photoId = id;
-
+    $('#detailImage').src = p.url;
+    $('#detailImage').alt = p.title;
     $('#detailTitle').textContent = p.title;
     $('#detailSeries').textContent = p.series;
     $('#detailDesc').textContent = p.description || '';
@@ -307,27 +276,28 @@
     tagsWrap.innerHTML = '';
     (p.tags || []).forEach(t => tagsWrap.appendChild(el('span', { text: '#' + t })));
 
+    // Related by same series (fallback: same category)
     const sameSeries = PHOTOS.filter(x => x.id !== id && x.series === p.series);
     const sameCat = PHOTOS.filter(x => x.id !== id && x.category === p.category && x.series !== p.series);
     const relatedRight = [...sameSeries, ...sameCat].slice(0, 4);
     const relatedBottom = PHOTOS.filter(x => x.id !== id && !relatedRight.includes(x)).slice(0, 12);
 
-    const isWideLayout = overlay.classList.contains('is-wide') || overlay.classList.contains('is-strip');
-    const rightList = isWideLayout ? [] : relatedRight;
-    const bottomList = isWideLayout ? [...relatedRight, ...relatedBottom].slice(0, 16) : relatedBottom;
-
     const rr = $('#detailRelatedRight');
     rr.innerHTML = '';
-    rightList.forEach(r => rr.appendChild(relatedCard(r)));
+    relatedRight.forEach(r => rr.appendChild(relatedCard(r)));
 
     const rb = $('#detailRelatedBottom');
     rb.innerHTML = '';
-    bottomList.forEach(r => rb.appendChild(relatedCard(r)));
+    relatedBottom.forEach(r => rb.appendChild(relatedCard(r)));
 
+    // Favorite button state
     const favBtn = $('#detailFavBtn');
     updateFavBtn(favBtn, id);
 
-    overlay.hidden = false;
+    // Mark image elements with photo id for context menu
+    $('#detailImage').dataset.photoId = id;
+
+    $('#detailOverlay').hidden = false;
     document.body.style.overflow = 'hidden';
 
     if (push) {
@@ -344,14 +314,7 @@
         openDetail(p.id);
       }
     });
-    const img = el('img', { src: p.url, alt: p.title, loading: 'lazy' });
-    img.style.aspectRatio = p.ratio || 1;
-    img.addEventListener('load', () => {
-      if (img.naturalWidth && img.naturalHeight) {
-        img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
-      }
-    });
-    card.appendChild(img);
+    card.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
     return card;
   }
 
@@ -365,7 +328,6 @@
   }
 
   function updateFavBtn(btn, id) {
-    if (!btn) return;
     if (state.favorites.has(id)) {
       btn.textContent = '♥ Saved';
     } else {
@@ -390,29 +352,27 @@
     contextMenu.hidden = false;
   });
 
-  document.addEventListener('click', () => { if (contextMenu) contextMenu.hidden = true; });
-  document.addEventListener('scroll', () => { if (contextMenu) contextMenu.hidden = true; }, { passive: true });
-  window.addEventListener('resize', () => { if (contextMenu) contextMenu.hidden = true; });
+  document.addEventListener('click', () => { contextMenu.hidden = true; });
+  document.addEventListener('scroll', () => { contextMenu.hidden = true; }, { passive: true });
+  window.addEventListener('resize', () => { contextMenu.hidden = true; });
 
-  if (contextMenu) {
-    contextMenu.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn || !contextTarget) return;
-      const action = btn.dataset.action;
-      const p = byId(contextTarget);
-      contextMenu.hidden = true;
-      if (!p) return;
+  contextMenu.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn || !contextTarget) return;
+    const action = btn.dataset.action;
+    const p = byId(contextTarget);
+    contextMenu.hidden = true;
+    if (!p) return;
 
-      switch (action) {
-        case 'copy':     copyImage(p); break;
-        case 'download': downloadImage(p); break;
-        case 'favorite': toggleFavorite(p); break;
-        case 'open':     openDetail(p.id); break;
-        case 'share':    sharePhoto(p); break;
-        case 'info':     toast(`${p.title} — ${p.series}`); break;
-      }
-    });
-  }
+    switch (action) {
+      case 'copy':     copyImage(p); break;
+      case 'download': downloadImage(p); break;
+      case 'favorite': toggleFavorite(p); break;
+      case 'open':     openDetail(p.id); break;
+      case 'share':    sharePhoto(p); break;
+      case 'info':     toast(`${p.title} — ${p.series}`); break;
+    }
+  });
 
   async function copyImage(p) {
     try {
@@ -422,6 +382,7 @@
       await navigator.clipboard.write([new ClipboardItem({ [type]: blob })]);
       toast('Image copied to clipboard ✓');
     } catch (err) {
+      // Fallback: copy URL
       try {
         await navigator.clipboard.writeText(p.url);
         toast('Image URL copied ✓');
@@ -434,7 +395,7 @@
   function downloadImage(p) {
     const a = document.createElement('a');
     a.href = p.url;
-    a.download = (p.id + '_' + (p.title || 'photo').replace(/\s+/g, '_') + '.jpg');
+    a.download = (p.id + '_' + p.title.replace(/\s+/g, '_') + '.jpg');
     a.target = '_blank';
     a.rel = 'noopener';
     document.body.appendChild(a);
@@ -472,64 +433,48 @@
   function setupSearch() {
     const input = $('#searchInput');
     const clear = $('#searchClear');
-    if (!input) return;
 
     const update = () => {
       state.query = input.value;
-      if (clear) clear.hidden = !input.value;
+      clear.hidden = !input.value;
       renderGallery();
     };
     input.addEventListener('input', update);
-    if (clear) {
-      clear.addEventListener('click', () => {
-        input.value = '';
-        state.query = '';
-        clear.hidden = true;
-        renderGallery();
-        input.focus();
-      });
-    }
+    clear.addEventListener('click', () => {
+      input.value = '';
+      state.query = '';
+      clear.hidden = true;
+      renderGallery();
+      input.focus();
+    });
 
+    // Enter scrolls to gallery
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
-        const gallery = document.getElementById('gallery');
-        if (gallery) gallery.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
       }
     });
   }
 
-  // ---------- Auto-scroll carousel (never pauses on hover/scroll) ----------
+  // ---------- Auto-scroll carousel ----------
   function setupAutoScroll() {
     const carousel = $('#featuredCarousel');
     const toggle = $('#autoScrollToggle');
-    if (!carousel || !toggle) return;
-
     let scrollDir = 1;
     let lastTs = 0;
-    let pos = carousel.scrollLeft;
-    const speed = 0.065;
-
-    function syncToggle() {
-      toggle.setAttribute('aria-pressed', String(state.autoScroll));
-      toggle.innerHTML = state.autoScroll
-        ? '<span class="dot"></span> ⏸ Pause Auto-Scroll'
-        : '<span class="dot"></span> ▶ Resume Auto-Scroll';
-    }
-    syncToggle();
+    const speed = 0.12; // px per ms
 
     function tick(ts) {
-      if (!lastTs) lastTs = ts;
-      const dt = Math.min(ts - lastTs, 64);
-      lastTs = ts;
-
-      if (state.autoScroll && document.visibilityState === 'visible') {
-        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-        if (maxScroll > 4) {
-          pos += scrollDir * speed * dt;
-          if (pos >= maxScroll) { pos = maxScroll; scrollDir = -1; }
-          if (pos <= 0) { pos = 0; scrollDir = 1; }
-          carousel.scrollLeft = pos;
+      if (state.autoScroll && carousel) {
+        const dt = ts - lastTs;
+        lastTs = ts;
+        if (document.visibilityState === 'visible') {
+          carousel.scrollLeft += scrollDir * speed * dt;
+          if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 2) scrollDir = -1;
+          if (carousel.scrollLeft <= 2) scrollDir = 1;
         }
+      } else {
+        lastTs = ts;
       }
       requestAnimationFrame(tick);
     }
@@ -537,11 +482,26 @@
 
     toggle.addEventListener('click', () => {
       state.autoScroll = !state.autoScroll;
-      syncToggle();
+      toggle.setAttribute('aria-pressed', state.autoScroll);
+      toggle.innerHTML = `<span class="dot"></span> Auto-scroll: ${state.autoScroll ? 'On' : 'Off'}`;
     });
+
+    // Pause on user interaction
+    let userPauseTimer;
+    carousel.addEventListener('wheel', () => {
+      const wasOn = state.autoScroll;
+      if (!wasOn) return;
+      state.autoScroll = false;
+      toggle.setAttribute('aria-pressed', 'false');
+      toggle.innerHTML = `<span class="dot"></span> Auto-scroll: Off`;
+      clearTimeout(userPauseTimer);
+      userPauseTimer = setTimeout(() => {
+        // don't auto-resume — user chose to stop
+      }, 1000);
+    }, { passive: true });
   }
 
-  // ---------- Parallax ----------
+  // ---------- Parallax on cutouts ----------
   function setupParallax() {
     const items = $$('[data-parallax]');
     if (!items.length) return;
@@ -583,7 +543,7 @@
     targets.forEach(t => { t.classList.add('reveal'); io.observe(t); });
   }
 
-  // ---------- Smooth scroll ----------
+  // ---------- Header nav smooth scroll ----------
   function setupSmoothScroll() {
     $$('a[href^="#"]').forEach(a => {
       a.addEventListener('click', (e) => {
@@ -597,7 +557,7 @@
     });
   }
 
-  // ---------- Detail events ----------
+  // ---------- Detail close ----------
   function setupDetailEvents() {
     $('#detailClose').addEventListener('click', () => closeDetail());
     $('#detailOverlay').addEventListener('click', (e) => {
@@ -607,6 +567,7 @@
       if (e.key === 'Escape' && !$('#detailOverlay').hidden) closeDetail();
     });
 
+    // Detail actions
     $('#detailOverlay').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]');
       if (!btn || !state.detailId) return;
@@ -619,7 +580,8 @@
       }
     });
 
-    window.addEventListener('popstate', () => {
+    // Handle browser back/forward
+    window.addEventListener('popstate', (e) => {
       const params = new URLSearchParams(location.search);
       const id = params.get('photo');
       if (id) openDetail(id, false);
@@ -629,8 +591,7 @@
 
   // ---------- Init ----------
   function init() {
-    const y = $('#year');
-    if (y) y.textContent = new Date().getFullYear();
+    $('#year').textContent = new Date().getFullYear();
 
     renderStats();
     renderHeroTags();
@@ -647,6 +608,7 @@
     setupSmoothScroll();
     setupDetailEvents();
 
+    // Open detail from URL
     const params = new URLSearchParams(location.search);
     const id = params.get('photo');
     if (id && byId(id)) openDetail(id, false);
