@@ -3,7 +3,6 @@
 * { margin: 0; padding: 0; }
 
 :root {
-  /* Primary palette: light blue, rose, white */
   --blue-50:  #f0f8ff;
   --blue-100: #dceeff;
   --blue-200: #b8dcff;
@@ -48,7 +47,6 @@ img { display: block; max-width: 100%; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
 a { color: inherit; text-decoration: none; }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track { background: var(--blue-50); }
 ::-webkit-scrollbar-thumb {
@@ -178,7 +176,6 @@ a { color: inherit; text-decoration: none; }
   margin: 0 auto 2.2rem;
 }
 
-/* Search bar — white outline so it stays visible under the tree */
 .search-wrap {
   position: relative;
   max-width: 640px;
@@ -237,7 +234,6 @@ a { color: inherit; text-decoration: none; }
 }
 .search-clear:hover { background: var(--rose-100); color: var(--rose-300); }
 
-/* Hero tags */
 .hero-tags {
   display: flex;
   flex-wrap: wrap;
@@ -282,7 +278,6 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-stats span { font-size: 0.78rem; color: var(--ink-3); letter-spacing: 0.05em; text-transform: uppercase; }
 
-/* Hero cutout photos */
 .hero-cutout {
   position: absolute;
   top: 50%;
@@ -305,7 +300,6 @@ a { color: inherit; text-decoration: none; }
 .hero-cutout--left  { left: -4%; }
 .hero-cutout--right { right: -4%; transform: translateY(-50%) scaleX(-1); }
 
-/* Green tree overlay — above search, click-through */
 .hero-tree {
   position: absolute;
   left: -3%;
@@ -361,7 +355,6 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid rgba(184,220,255,0.7);
 }
 
-/* Layered color blobs */
 .section-layers {
   position: absolute;
   inset: 0;
@@ -448,7 +441,6 @@ a { color: inherit; text-decoration: none; }
 
 .carousel-card {
   flex: 0 0 280px;
-  scroll-snap-align: start;
   position: relative;
   border-radius: var(--radius);
   overflow: hidden;
@@ -482,7 +474,7 @@ a { color: inherit; text-decoration: none; }
   margin-top: 0.15rem;
 }
 
-/* ============ CHARACTERS (break-out-of-frame) ============ */
+/* ============ CHARACTERS ============ */
 .characters {
   background:
     radial-gradient(ellipse 70% 50% at 80% 20%, var(--rose-50) 0%, transparent 60%),
@@ -559,7 +551,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink-3);
 }
 
-/* ============ CUTOUT PARALLAX SECTION ============ */
+/* ============ CUTOUT PARALLAX ============ */
 .cutout-section {
   background: var(--white);
   padding: 6rem 2.4rem;
@@ -764,7 +756,6 @@ a { color: inherit; text-decoration: none; }
 .poster {
   flex: 0 0 calc((100% - 5 * 1.2rem) / 5.5);
   min-width: 0;
-  scroll-snap-align: start;
   position: relative;
   border-radius: var(--radius);
   overflow: hidden;
@@ -933,7 +924,6 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 10px 24px -10px rgba(232,144,159,0.6);
 }
 
-/* Right related: masonry columns so each card keeps its own ratio without gaps */
 .detail-related-right {
   grid-column: 2; grid-row: 1;
 }
@@ -960,6 +950,7 @@ a { color: inherit; text-decoration: none; }
   transition: transform 0.3s, box-shadow 0.3s;
 }
 .detail-related-right .related-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
 .detail-related-right .related-card img,
 .detail-related-grid .related-card img {
   width: 100%;
@@ -990,7 +981,7 @@ a { color: inherit; text-decoration: none; }
 }
 .detail-related-grid .related-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 
-/* Wide (16:9 / 4:3) — remove right related column, expand main photo */
+/* Wide (16:9 / 4:3) */
 .detail-overlay.is-wide .detail-content {
   grid-template-columns: 1fr;
 }
@@ -1015,7 +1006,7 @@ a { color: inherit; text-decoration: none; }
   padding-top: 0.5rem;
 }
 
-/* Ultra-wide / long strip — full width strip on top, related/explore flows below */
+/* Long strip */
 .detail-overlay.is-strip .detail-content {
   grid-template-columns: 1fr;
 }
@@ -1121,7 +1112,6 @@ a { color: inherit; text-decoration: none; }
     padding: 2.5rem 1.2rem 3rem;
   }
 
-  /* Mobile cover photos — behind text/search bg */
   .hero-cutout {
     display: block;
     position: absolute;
@@ -1130,7 +1120,7 @@ a { color: inherit; text-decoration: none; }
     z-index: 2;
   }
   .hero-cutout--left {
-    top: 8%;
+    top: 14%;
     left: -8%;
     width: 62%;
     height: 46%;
@@ -1139,19 +1129,18 @@ a { color: inherit; text-decoration: none; }
   }
   .hero-cutout--right {
     top: auto;
-    bottom: 4%;
+    bottom: 8%;
     right: -10%;
-    width: 57%;
-    height: 45%;
+    width: 62%;
+    height: 48%;
     transform: scaleX(-1);
-    opacity: 0.65;
+    opacity: 0.66;
   }
 
   .hero-inner {
     z-index: auto;
   }
 
-  /* Text layers above cover photos */
   .eyebrow,
   .hero h1,
   .lede,
@@ -1164,7 +1153,6 @@ a { color: inherit; text-decoration: none; }
   .hero h1 { font-size: 2.55rem; }
   .lede { font-size: 0.95rem; }
 
-  /* Search bar: white bg (z-3) covers photo (z-2); text + rose focus outline above photo */
   .search-wrap {
     z-index: auto;
   }
@@ -1208,7 +1196,6 @@ a { color: inherit; text-decoration: none; }
 
   .section { padding: 3.5rem 1.4rem; }
 
-  /* Characters & Masonry: 2 per screen row */
   .character-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.2rem;
@@ -1219,7 +1206,6 @@ a { color: inherit; text-decoration: none; }
   }
   .masonry-item { margin-bottom: 0.8rem; }
 
-  /* Horizontal carousels: 2.6 photos per screen */
   .carousel-card,
   .poster {
     flex: 0 0 calc((100% - 2 * 0.85rem) / 2.6);
@@ -1295,7 +1281,6 @@ a { color: inherit; text-decoration: none; }
   .poster-row { gap: 0.75rem; }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
