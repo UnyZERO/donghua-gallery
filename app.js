@@ -2,8 +2,8 @@
   'use strict';
 
   const DATA = window.DONGHUA_DATA || { photos: [], series: [] };
-  const PHOTOS = DATA.photos;
-  const SERIES = DATA.series;
+  const PHOTOS = DATA.photos || [];
+  const SERIES = DATA.series || [];
 
   const $  = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -16,7 +16,7 @@
     favorites: loadFavorites()
   };
 
-  // ---------- Favorites (localStorage, graceful) ----------
+  // ---------- Favorites ----------
   function loadFavorites() {
     try { return new Set(JSON.parse(localStorage.getItem('hd_favorites') || '[]')); }
     catch { return new Set(); }
@@ -100,6 +100,7 @@
   let toastTimer;
   function toast(msg) {
     const t = $('#toast');
+    if (!t) return;
     t.textContent = msg;
     t.hidden = false;
     requestAnimationFrame(() => t.classList.add('show'));
@@ -113,6 +114,7 @@
   // ---------- Render: Hero tags ----------
   function renderHeroTags() {
     const wrap = $('#heroTags');
+    if (!wrap) return;
     wrap.innerHTML = '';
     const popular = ['Tale of Herding Gods', 'Beyond Time', 'One Slash Through the Heavens', 'Battle Through the Heavens', 'Poster'];
     popular.forEach(label => {
@@ -121,11 +123,13 @@
         text: label,
         onclick: () => {
           const input = $('#searchInput');
-          input.value = label;
+          if (input) input.value = label;
           state.query = label;
-          $('#searchClear').hidden = false;
+          const clear = $('#searchClear');
+          if (clear) clear.hidden = false;
           renderGallery();
-          $('#gallery').scrollIntoView({ behavior: 'smooth' });
+          const gallery = $('#gallery');
+          if (gallery) gallery.scrollIntoView({ behavior: 'smooth' });
         }
       }));
     });
@@ -133,13 +137,16 @@
 
   // ---------- Render: Stats ----------
   function renderStats() {
-    $('#statPhotos').textContent = PHOTOS.length;
-    $('#statSeries').textContent = SERIES.length;
+    const pEl = $('#statPhotos');
+    const sEl = $('#statSeries');
+    if (pEl) pEl.textContent = PHOTOS.length;
+    if (sEl) sEl.textContent = SERIES.length;
   }
 
   // ---------- Render: Featured carousel ----------
   function renderFeatured() {
     const carousel = $('#featuredCarousel');
+    if (!carousel) return;
     carousel.innerHTML = '';
     const featured = PHOTOS.filter(p => p.category === 'character' || p.category === 'random').slice(0, 10);
     featured.forEach(p => {
@@ -148,10 +155,10 @@
         'data-photo-id': p.id,
         onclick: () => openDetail(p.id)
       });
-      card.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
+      card.appendChild(el('img', { src: p.url, alt: p.title || 'Donghua', loading: 'lazy' }));
       card.appendChild(el('div', {
         class: 'carousel-card__label',
-        html: `${p.title}<small>${p.series}</small>`
+        html: `${escapeHtml(p.title || '')}<small>${escapeHtml(p.series || '')}</small>`
       }));
       carousel.appendChild(card);
     });
@@ -160,6 +167,7 @@
   // ---------- Render: Characters ----------
   function renderCharacters() {
     const grid = $('#characterGrid');
+    if (!grid) return;
     grid.innerHTML = '';
     const chars = PHOTOS.filter(p => p.category === 'character');
     chars.forEach(p => {
@@ -169,10 +177,10 @@
         onclick: () => openDetail(p.id)
       });
       const frame = el('div', { class: 'character-card__frame' });
-      frame.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
+      frame.appendChild(el('img', { src: p.url, alt: p.title || 'Character', loading: 'lazy' }));
       card.appendChild(frame);
-      card.appendChild(el('div', { class: 'character-card__name', text: p.title }));
-      card.appendChild(el('div', { class: 'character-card__series', text: p.series }));
+      card.appendChild(el('div', { class: 'character-card__name', text: p.title || '' }));
+      card.appendChild(el('div', { class: 'character-card__series', text: p.series || '' }));
       grid.appendChild(card);
     });
   }
@@ -181,16 +189,17 @@
   function renderGallery() {
     const masonry = $('#masonry');
     const empty = $('#galleryEmpty');
+    if (!masonry) return;
     masonry.innerHTML = '';
 
     let list = byCategory(state.category);
     list = searchPhotos(state.query, list);
 
     if (!list.length) {
-      empty.hidden = false;
+      if (empty) empty.hidden = false;
       return;
     }
-    empty.hidden = true;
+    if (empty) empty.hidden = true;
 
     list.forEach(p => {
       const item = el('div', {
@@ -198,9 +207,9 @@
         'data-photo-id': p.id,
         onclick: () => openDetail(p.id)
       });
-      item.style.aspectRatio = p.ratio;
+      item.style.aspectRatio = String(p.ratio || 1);
 
-      const img = el('img', { src: p.url, alt: p.title, loading: 'lazy' });
+      const img = el('img', { src: p.url, alt: p.title || 'Donghua', loading: 'lazy' });
       img.addEventListener('load', () => {
         if (img.naturalWidth && img.naturalHeight) {
           item.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
@@ -211,7 +220,7 @@
       item.appendChild(el('span', { class: 'masonry-item__cat', text: p.category }));
       item.appendChild(el('div', {
         class: 'masonry-item__overlay',
-        html: `<b>${escapeHtml(p.title)}</b><small>${escapeHtml(p.series)}</small>`
+        html: `<b>${escapeHtml(p.title || '')}</b><small>${escapeHtml(p.series || '')}</small>`
       }));
       masonry.appendChild(item);
     });
@@ -220,6 +229,7 @@
   // ---------- Render: Filters ----------
   function renderFilters() {
     const filters = $('#filters');
+    if (!filters) return;
     filters.innerHTML = '';
     const cats = ['all', 'random', 'character', 'poster'];
     cats.forEach(cat => {
@@ -240,6 +250,7 @@
   // ---------- Render: Series posters ----------
   function renderPosters() {
     const row = $('#posterRow');
+    if (!row) return;
     row.innerHTML = '';
     const posters = PHOTOS.filter(p => p.category === 'poster');
     posters.forEach(p => {
@@ -248,8 +259,8 @@
         'data-photo-id': p.id,
         onclick: () => openDetail(p.id)
       });
-      card.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
-      card.appendChild(el('div', { class: 'poster__label', text: p.title }));
+      card.appendChild(el('img', { src: p.url, alt: p.title || 'Poster', loading: 'lazy' }));
+      card.appendChild(el('div', { class: 'poster__label', text: p.title || '' }));
       row.appendChild(card);
     });
   }
@@ -261,43 +272,80 @@
   }
 
   // ---------- Detail overlay ----------
+  function applyDetailLayout(ratio) {
+    const overlay = $('#detailOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('is-wide', 'is-strip');
+    if (ratio <= 0.45) {
+      overlay.classList.add('is-strip');
+    } else if (ratio >= 1.2) {
+      overlay.classList.add('is-wide');
+    }
+  }
+
+  function populateRelated(p) {
+    const id = p.id;
+    const overlay = $('#detailOverlay');
+    const isWideOrStrip = overlay.classList.contains('is-wide') || overlay.classList.contains('is-strip');
+
+    const sameSeries = PHOTOS.filter(x => x.id !== id && x.series && x.series === p.series);
+    const sameCat = PHOTOS.filter(x => x.id !== id && x.category === p.category && (x.series !== p.series));
+    const relatedRight = [...sameSeries, ...sameCat].slice(0, 4);
+    const relatedBottom = PHOTOS.filter(x => x.id !== id && !relatedRight.includes(x)).slice(0, 12);
+
+    const rr = $('#detailRelatedRight');
+    const rb = $('#detailRelatedBottom');
+
+    if (isWideOrStrip) {
+      if (rr) rr.innerHTML = '';
+      const combined = [...relatedRight, ...relatedBottom].slice(0, 16);
+      if (rb) {
+        rb.innerHTML = '';
+        combined.forEach(r => rb.appendChild(relatedCard(r)));
+      }
+    } else {
+      if (rr) {
+        rr.innerHTML = '';
+        relatedRight.forEach(r => rr.appendChild(relatedCard(r)));
+      }
+      if (rb) {
+        rb.innerHTML = '';
+        relatedBottom.forEach(r => rb.appendChild(relatedCard(r)));
+      }
+    }
+  }
+
   function openDetail(id, push = true) {
     const p = byId(id);
     if (!p) return;
     state.detailId = id;
 
-    $('#detailImage').src = p.url;
-    $('#detailImage').alt = p.title;
-    $('#detailTitle').textContent = p.title;
-    $('#detailSeries').textContent = p.series;
+    applyDetailLayout(p.ratio || 1);
+
+    const detailImg = $('#detailImage');
+    detailImg.src = p.url;
+    detailImg.alt = p.title || 'Donghua';
+    detailImg.dataset.photoId = id;
+    detailImg.onload = () => {
+      if (detailImg.naturalWidth && detailImg.naturalHeight) {
+        applyDetailLayout(detailImg.naturalWidth / detailImg.naturalHeight);
+        populateRelated(p);
+      }
+    };
+
+    $('#detailTitle').textContent = p.title || '';
+    $('#detailSeries').textContent = p.series || '';
     $('#detailDesc').textContent = p.description || '';
 
     const tagsWrap = $('#detailTags');
     tagsWrap.innerHTML = '';
     (p.tags || []).forEach(t => tagsWrap.appendChild(el('span', { text: '#' + t })));
 
-    // Related by same series (fallback: same category)
-    const sameSeries = PHOTOS.filter(x => x.id !== id && x.series === p.series);
-    const sameCat = PHOTOS.filter(x => x.id !== id && x.category === p.category && x.series !== p.series);
-    const relatedRight = [...sameSeries, ...sameCat].slice(0, 4);
-    const relatedBottom = PHOTOS.filter(x => x.id !== id && !relatedRight.includes(x)).slice(0, 12);
+    populateRelated(p);
+    updateFavBtn($('#detailFavBtn'), id);
 
-    const rr = $('#detailRelatedRight');
-    rr.innerHTML = '';
-    relatedRight.forEach(r => rr.appendChild(relatedCard(r)));
-
-    const rb = $('#detailRelatedBottom');
-    rb.innerHTML = '';
-    relatedBottom.forEach(r => rb.appendChild(relatedCard(r)));
-
-    // Favorite button state
-    const favBtn = $('#detailFavBtn');
-    updateFavBtn(favBtn, id);
-
-    // Mark image elements with photo id for context menu
-    $('#detailImage').dataset.photoId = id;
-
-    $('#detailOverlay').hidden = false;
+    const overlay = $('#detailOverlay');
+    overlay.hidden = false;
     document.body.style.overflow = 'hidden';
 
     if (push) {
@@ -314,12 +362,20 @@
         openDetail(p.id);
       }
     });
-    card.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
+    const img = el('img', { src: p.url, alt: p.title || 'Related', loading: 'lazy' });
+    img.style.aspectRatio = String(p.ratio || 1);
+    img.addEventListener('load', () => {
+      if (img.naturalWidth && img.naturalHeight) {
+        img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+      }
+    });
+    card.appendChild(img);
     return card;
   }
 
   function closeDetail(push = true) {
-    $('#detailOverlay').hidden = true;
+    const overlay = $('#detailOverlay');
+    if (overlay) overlay.hidden = true;
     document.body.style.overflow = '';
     state.detailId = null;
     if (push && location.search.includes('photo=')) {
@@ -328,11 +384,8 @@
   }
 
   function updateFavBtn(btn, id) {
-    if (state.favorites.has(id)) {
-      btn.textContent = '♥ Saved';
-    } else {
-      btn.textContent = '♡ Save';
-    }
+    if (!btn) return;
+    btn.textContent = state.favorites.has(id) ? '♥ Saved' : '♡ Save';
   }
 
   // ---------- Context menu ----------
@@ -352,27 +405,29 @@
     contextMenu.hidden = false;
   });
 
-  document.addEventListener('click', () => { contextMenu.hidden = true; });
-  document.addEventListener('scroll', () => { contextMenu.hidden = true; }, { passive: true });
-  window.addEventListener('resize', () => { contextMenu.hidden = true; });
+  document.addEventListener('click', () => { if (contextMenu) contextMenu.hidden = true; });
+  document.addEventListener('scroll', () => { if (contextMenu) contextMenu.hidden = true; }, { passive: true });
+  window.addEventListener('resize', () => { if (contextMenu) contextMenu.hidden = true; });
 
-  contextMenu.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-action]');
-    if (!btn || !contextTarget) return;
-    const action = btn.dataset.action;
-    const p = byId(contextTarget);
-    contextMenu.hidden = true;
-    if (!p) return;
+  if (contextMenu) {
+    contextMenu.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn || !contextTarget) return;
+      const action = btn.dataset.action;
+      const p = byId(contextTarget);
+      contextMenu.hidden = true;
+      if (!p) return;
 
-    switch (action) {
-      case 'copy':     copyImage(p); break;
-      case 'download': downloadImage(p); break;
-      case 'favorite': toggleFavorite(p); break;
-      case 'open':     openDetail(p.id); break;
-      case 'share':    sharePhoto(p); break;
-      case 'info':     toast(`${p.title} — ${p.series}`); break;
-    }
-  });
+      switch (action) {
+        case 'copy':     copyImage(p); break;
+        case 'download': downloadImage(p); break;
+        case 'favorite': toggleFavorite(p); break;
+        case 'open':     openDetail(p.id); break;
+        case 'share':    sharePhoto(p); break;
+        case 'info':     toast(`${p.title || 'Photo'} — ${p.series || 'Donghua'}`); break;
+      }
+    });
+  }
 
   async function copyImage(p) {
     try {
@@ -381,8 +436,7 @@
       const type = blob.type || 'image/jpeg';
       await navigator.clipboard.write([new ClipboardItem({ [type]: blob })]);
       toast('Image copied to clipboard ✓');
-    } catch (err) {
-      // Fallback: copy URL
+    } catch {
       try {
         await navigator.clipboard.writeText(p.url);
         toast('Image URL copied ✓');
@@ -395,7 +449,7 @@
   function downloadImage(p) {
     const a = document.createElement('a');
     a.href = p.url;
-    a.download = (p.id + '_' + p.title.replace(/\s+/g, '_') + '.jpg');
+    a.download = (p.id + '_' + (p.title || 'photo').replace(/\s+/g, '_') + '.jpg');
     a.target = '_blank';
     a.rel = 'noopener';
     document.body.appendChild(a);
@@ -419,7 +473,7 @@
   async function sharePhoto(p) {
     const url = location.origin + location.pathname + '?photo=' + encodeURIComponent(p.id);
     if (navigator.share) {
-      try { await navigator.share({ title: p.title, url }); return; } catch {}
+      try { await navigator.share({ title: p.title || 'Donghua', url }); return; } catch {}
     }
     try {
       await navigator.clipboard.writeText(url);
@@ -433,48 +487,69 @@
   function setupSearch() {
     const input = $('#searchInput');
     const clear = $('#searchClear');
+    if (!input) return;
 
     const update = () => {
       state.query = input.value;
-      clear.hidden = !input.value;
+      if (clear) clear.hidden = !input.value;
       renderGallery();
     };
     input.addEventListener('input', update);
-    clear.addEventListener('click', () => {
-      input.value = '';
-      state.query = '';
-      clear.hidden = true;
-      renderGallery();
-      input.focus();
-    });
+    if (clear) {
+      clear.addEventListener('click', () => {
+        input.value = '';
+        state.query = '';
+        clear.hidden = true;
+        renderGallery();
+        input.focus();
+      });
+    }
 
-    // Enter scrolls to gallery
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
-        document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+        const gallery = document.getElementById('gallery');
+        if (gallery) gallery.scrollIntoView({ behavior: 'smooth' });
       }
     });
   }
 
-  // ---------- Auto-scroll carousel ----------
+  // ---------- Auto-scroll carousel (never pauses on hover/scroll) ----------
   function setupAutoScroll() {
     const carousel = $('#featuredCarousel');
     const toggle = $('#autoScrollToggle');
+    if (!carousel || !toggle) return;
+
     let scrollDir = 1;
     let lastTs = 0;
-    const speed = 0.12; // px per ms
+    let pos = carousel.scrollLeft;
+    const speed = 0.075;
+
+    carousel.style.scrollBehavior = 'auto';
+
+    function syncToggle() {
+      toggle.setAttribute('aria-pressed', String(state.autoScroll));
+      toggle.innerHTML = state.autoScroll
+        ? '<span class="dot"></span> ⏸ Pause Auto-Scroll'
+        : '<span class="dot"></span> ▶ Resume Auto-Scroll';
+    }
+    syncToggle();
 
     function tick(ts) {
-      if (state.autoScroll && carousel) {
-        const dt = ts - lastTs;
-        lastTs = ts;
-        if (document.visibilityState === 'visible') {
-          carousel.scrollLeft += scrollDir * speed * dt;
-          if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 2) scrollDir = -1;
-          if (carousel.scrollLeft <= 2) scrollDir = 1;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(ts - lastTs, 64);
+      lastTs = ts;
+
+      const current = carousel.scrollLeft;
+      if (Math.abs(current - pos) > 1.5) pos = current;
+
+      if (state.autoScroll && document.visibilityState === 'visible') {
+        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+        if (maxScroll > 4) {
+          pos += scrollDir * speed * dt;
+          if (pos >= maxScroll) { pos = maxScroll; scrollDir = -1; }
+          if (pos <= 0) { pos = 0; scrollDir = 1; }
+          carousel.scrollLeft = pos;
         }
-      } else {
-        lastTs = ts;
       }
       requestAnimationFrame(tick);
     }
@@ -482,26 +557,11 @@
 
     toggle.addEventListener('click', () => {
       state.autoScroll = !state.autoScroll;
-      toggle.setAttribute('aria-pressed', state.autoScroll);
-      toggle.innerHTML = `<span class="dot"></span> Auto-scroll: ${state.autoScroll ? 'On' : 'Off'}`;
+      syncToggle();
     });
-
-    // Pause on user interaction
-    let userPauseTimer;
-    carousel.addEventListener('wheel', () => {
-      const wasOn = state.autoScroll;
-      if (!wasOn) return;
-      state.autoScroll = false;
-      toggle.setAttribute('aria-pressed', 'false');
-      toggle.innerHTML = `<span class="dot"></span> Auto-scroll: Off`;
-      clearTimeout(userPauseTimer);
-      userPauseTimer = setTimeout(() => {
-        // don't auto-resume — user chose to stop
-      }, 1000);
-    }, { passive: true });
   }
 
-  // ---------- Parallax on cutouts ----------
+  // ---------- Parallax ----------
   function setupParallax() {
     const items = $$('[data-parallax]');
     if (!items.length) return;
@@ -526,7 +586,7 @@
 
   // ---------- Scroll reveal ----------
   function setupReveal() {
-    const targets = $$('.section-head, .cutout-row, .masonry-item, .character-card, .poster');
+    const targets = $$('.section-head, .cutout-row');
     if (!('IntersectionObserver' in window)) {
       targets.forEach(t => t.classList.add('in'));
       return;
@@ -538,12 +598,12 @@
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
     targets.forEach(t => { t.classList.add('reveal'); io.observe(t); });
   }
 
-  // ---------- Header nav smooth scroll ----------
+  // ---------- Smooth scroll ----------
   function setupSmoothScroll() {
     $$('a[href^="#"]').forEach(a => {
       a.addEventListener('click', (e) => {
@@ -557,31 +617,35 @@
     });
   }
 
-  // ---------- Detail close ----------
+  // ---------- Detail events ----------
   function setupDetailEvents() {
-    $('#detailClose').addEventListener('click', () => closeDetail());
-    $('#detailOverlay').addEventListener('click', (e) => {
-      if (e.target === $('#detailOverlay')) closeDetail();
-    });
+    const closeBtn = $('#detailClose');
+    if (closeBtn) closeBtn.addEventListener('click', () => closeDetail());
+
+    const overlay = $('#detailOverlay');
+    if (overlay) {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeDetail();
+      });
+
+      overlay.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn || !state.detailId) return;
+        const p = byId(state.detailId);
+        if (!p) return;
+        switch (btn.dataset.action) {
+          case 'copy':     copyImage(p); break;
+          case 'download': downloadImage(p); break;
+          case 'favorite': toggleFavorite(p); updateFavBtn($('#detailFavBtn'), p.id); break;
+        }
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !$('#detailOverlay').hidden) closeDetail();
+      if (e.key === 'Escape' && overlay && !overlay.hidden) closeDetail();
     });
 
-    // Detail actions
-    $('#detailOverlay').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-action]');
-      if (!btn || !state.detailId) return;
-      const p = byId(state.detailId);
-      if (!p) return;
-      switch (btn.dataset.action) {
-        case 'copy':     copyImage(p); break;
-        case 'download': downloadImage(p); break;
-        case 'favorite': toggleFavorite(p); updateFavBtn($('#detailFavBtn'), p.id); break;
-      }
-    });
-
-    // Handle browser back/forward
-    window.addEventListener('popstate', (e) => {
+    window.addEventListener('popstate', () => {
       const params = new URLSearchParams(location.search);
       const id = params.get('photo');
       if (id) openDetail(id, false);
@@ -591,7 +655,8 @@
 
   // ---------- Init ----------
   function init() {
-    $('#year').textContent = new Date().getFullYear();
+    const y = $('#year');
+    if (y) y.textContent = new Date().getFullYear();
 
     renderStats();
     renderHeroTags();
@@ -608,7 +673,6 @@
     setupSmoothScroll();
     setupDetailEvents();
 
-    // Open detail from URL
     const params = new URLSearchParams(location.search);
     const id = params.get('photo');
     if (id && byId(id)) openDetail(id, false);
