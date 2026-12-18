@@ -1,183 +1,183 @@
 // ================================================================
 // Heavens of Donghua — Photo Data
-// ----------------------------------------------------------------
-// RATIOS USED:
-//   9:16  = 0.5625  (tall portrait — characters, cosplay, posters)
-//   3:4   = 0.75    (portrait — some creatures)
-//   1:1   = 1       (square)
-//   4:3   = 1.33    (landscape)
-//   16:9  = 1.78    (wide — scenes)
-//
-// Masonry gallery uses column-count + inline aspect-ratio,
-// so mixed ratios automatically produce a Pinterest-style layout.
 // ================================================================
 
 window.DONGHUA_DATA = {
   photos: [
-    // ============ CHARACTERS (all 9:16) ============
-    { id:'p001', title:'Xiao Yan — Flame Emperor', series:'Battle Through the Heavens',
-      category:'character', url:'https://picsum.photos/seed/xiaoyan1/900/1600', ratio:0.5625,
-      tags:['xiao yan','battle through the heavens','fire','flame emperor','character'],
-      description:'Xiao Yan in his Flame Emperor form, wreathed in golden fire.' },
 
-    { id:'p002', title:'Medusa — Snake Empress', series:'Battle Through the Heavens',
-      category:'character', url:'https://picsum.photos/seed/medusa2/900/1600', ratio:0.5625,
-      tags:['medusa','snake empress','battle through the heavens','queen','character'],
-      description:'The Snake-People Empress with a regal aura.' },
+    // ============================================================
+    // RANDOM PHOTOS (img 1–94) — shuffled with posters mixed in
+    // NOTE: filenames have spaces → URL-encoded as img%20(N).jpg
+    // ============================================================
 
-    { id:'p003', title:'Tang San — Asura God', series:'Soul Land',
-      category:'character', url:'https://picsum.photos/seed/tangsan3/900/1600', ratio:0.5625,
-      tags:['tang san','soul land','asura','god','character'],
-      description:'Tang San ascending as the Asura God.' },
+    // --- 1–10 ---
+    { id:'r001', title:'', series:'', category:'random', url:'photos/img%20(1).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r002', title:'', series:'', category:'random', url:'photos/img%20(2).jpg', ratio:1, tags:[], description:'' },
+    { id:'r003', title:'', series:'', category:'random', url:'photos/img%20(3).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r004', title:'', series:'', category:'random', url:'photos/img%20(4).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'r005', title:'Xu Qing (徐清)', series:'Beyond Time', category:'character', url:'photos/img%20(5).jpg', ratio:0.5625, tags:['xu qing','beyond time','character'], description:'' },
+    { id:'r006', title:'', series:'', category:'random', url:'photos/img%20(6).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r007', title:'', series:'', category:'random', url:'photos/img%20(7).jpg', ratio:1, tags:[], description:'' },
+    { id:'r008', title:'', series:'', category:'random', url:'photos/img%20(8).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r009', title:'', series:'', category:'random', url:'photos/img%20(9).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r010', title:'', series:'', category:'random', url:'photos/img%20(10).jpg', ratio:0.75, tags:[], description:'' },
 
-    { id:'p004', title:'Huo Yuhao — Eye of the Asura', series:'Soul Land 2',
-      category:'character', url:'https://picsum.photos/seed/huoyuhao4/900/1600', ratio:0.5625,
-      tags:['huo yuhao','soul land 2','character','spirit eyes'],
-      description:'Huo Yuhao with his Spirit Eyes awakened.' },
+    // --- 11–20 (with posters 1–10 mixed in) ---
+    { id:'r011', title:'', series:'', category:'random', url:'photos/img%20(11).jpg', ratio:1, tags:[], description:'' },
+    { id:'p001', title:'Tale of Herding Gods', series:'Tale of Herding Gods', category:'poster', url:'photos/poster%20(1).jpg', ratio:0.5625, tags:['poster','tale of herding gods'], description:'' },
+    { id:'r012', title:'', series:'', category:'random', url:'photos/img%20(12).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'p002', title:'The Guardian of Daxia', series:'The Guardian of Daxia', category:'poster', url:'photos/poster%20(2).jpg', ratio:0.5625, tags:['poster','the guardian of daxia'], description:'' },
+    { id:'r013', title:'', series:'', category:'random', url:'photos/img%20(13).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'p003', title:'Tale of Herding Gods', series:'Tale of Herding Gods', category:'poster', url:'photos/poster%20(3).jpg', ratio:0.5625, tags:['poster','tale of herding gods'], description:'' },
+    { id:'r014', title:'', series:'', category:'random', url:'photos/img%20(14).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'p004', title:'Beyond Time', series:'Beyond Time', category:'poster', url:'photos/poster%20(4).jpg', ratio:0.5625, tags:['poster','beyond time'], description:'' },
+    { id:'r015', title:'', series:'', category:'random', url:'photos/img%20(15).jpg', ratio:1, tags:[], description:'' },
+    { id:'p005', title:'Beyond Time', series:'Beyond Time', category:'poster', url:'photos/poster%20(5).jpg', ratio:0.5625, tags:['poster','beyond time'], description:'' },
 
-    { id:'p005', title:'Shi Hao — The Undying', series:'Perfect World',
-      category:'character', url:'https://picsum.photos/seed/shihao5/900/1600', ratio:0.5625,
-      tags:['shi hao','perfect world','undying','character'],
-      description:'Shi Hao, the young Undying.' },
+    // --- 16–25 ---
+    { id:'r016', title:'', series:'', category:'random', url:'photos/img%20(16).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'p006', title:'Swords of Coming', series:'Swords of Coming', category:'poster', url:'photos/poster%20(6).jpg', ratio:0.5625, tags:['poster','swords of coming'], description:'' },
+    { id:'r017', title:'', series:'', category:'random', url:'photos/img%20(17).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'p007', title:'Tomb of Fallen God', series:'Tomb of Fallen God', category:'poster', url:'photos/poster%20(7).jpg', ratio:0.5625, tags:['poster','tomb of fallen god'], description:'' },
+    { id:'r018', title:'', series:'', category:'random', url:'photos/img%20(18).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'p008', title:'Walking the Way All Alone', series:'Walking the Way All Alone', category:'poster', url:'photos/poster%20(8).jpg', ratio:0.5625, tags:['poster','walking the way all alone'], description:'' },
+    { id:'r019', title:'', series:'', category:'random', url:'photos/img%20(19).jpg', ratio:1, tags:[], description:'' },
+    { id:'p009', title:'Martial Universe', series:'Martial Universe', category:'poster', url:'photos/poster%20(9).jpg', ratio:0.5625, tags:['poster','martial universe'], description:'' },
+    { id:'r020', title:'', series:'', category:'random', url:'photos/img%20(20).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'p010', title:'Ascending on a Chosen Day', series:'Ascending on a Chosen Day', category:'poster', url:'photos/poster%20(10).jpg', ratio:0.5625, tags:['poster','ascending on a chosen day'], description:'' },
 
-    { id:'p006', title:'Wang Lin — Renegade', series:'Renegade Immortal',
-      category:'character', url:'https://picsum.photos/seed/wanglin6/900/1600', ratio:0.5625,
-      tags:['wang lin','renegade immortal','cultivator','character'],
-      description:'Wang Lin, the renegade cultivator.' },
+    // --- 21–30 ---
+    { id:'r021', title:'', series:'', category:'random', url:'photos/img%20(21).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'p011', title:'One Slash Through the Heavens (Gu An)', series:'One Slash Through the Heavens', category:'poster', url:'photos/poster%20(11).jpg', ratio:0.5625, tags:['poster','one slash through the heavens','gu an'], description:'' },
+    { id:'r022', title:'', series:'', category:'random', url:'photos/img%20(22).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'p012', title:'One Slash Through the Heavens (Gu An)', series:'One Slash Through the Heavens', category:'poster', url:'photos/poster%20(12).jpg', ratio:0.5625, tags:['poster','one slash through the heavens','gu an'], description:'' },
+    { id:'r023', title:'', series:'', category:'random', url:'photos/img%20(23).jpg', ratio:1, tags:[], description:'' },
+    { id:'p013', title:'The Demon Hunter (Season 2)', series:'The Demon Hunter', category:'poster', url:'photos/poster%20(13).jpg', ratio:0.5625, tags:['poster','the demon hunter','season 2'], description:'' },
+    { id:'r024', title:'', series:'', category:'random', url:'photos/img%20(24).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'p014', title:'One Slash Through the Heavens (Gu An)', series:'One Slash Through the Heavens', category:'poster', url:'photos/poster%20(14).jpg', ratio:0.5625, tags:['poster','one slash through the heavens','gu an'], description:'' },
+    { id:'r025', title:'', series:'', category:'random', url:'photos/img%20(25).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'p015', title:'One Slash Through the Heavens (Gu An)', series:'One Slash Through the Heavens', category:'poster', url:'photos/poster%20(15).jpg', ratio:0.5625, tags:['poster','one slash through the heavens','gu an'], description:'' },
 
-    { id:'p007', title:'Zhuque — Vermilion Bird', series:'The Legend of Zhuque',
-      category:'character', url:'https://picsum.photos/seed/zhuque7/900/1600', ratio:0.5625,
-      tags:['zhuque','vermilion bird','phoenix','character'],
-      description:'The Vermilion Bird spirit.' },
+    // --- 26–35 ---
+    { id:'r026', title:'Blindfold sword', series:'Tales of Herding Gods', category:'character', url:'photos/img%20(26).jpg', ratio:0.5625, tags:['blindfold sword','tales of herding gods','character'], description:'' },
+    { id:'p016', title:'Beyond Time', series:'Beyond Time', category:'poster', url:'photos/poster%20(16).jpg', ratio:0.5625, tags:['poster','beyond time'], description:'' },
+    { id:'r027', title:'', series:'', category:'random', url:'photos/img%20(27).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'p017', title:'My Senior Brother Is Too Steady (Big Brother)', series:'My Senior Brother Is Too Steady', category:'poster', url:'photos/poster%20(17).jpg', ratio:0.5625, tags:['poster','my senior brother is too steady','big brother'], description:'' },
+    { id:'r028', title:'', series:'', category:'random', url:'photos/img%20(28).jpg', ratio:1, tags:[], description:'' },
+    { id:'p018', title:'Ascending on a Chosen Day', series:'Ascending on a Chosen Day', category:'poster', url:'photos/poster%20(18).jpg', ratio:0.5625, tags:['poster','ascending on a chosen day'], description:'' },
+    { id:'r029', title:'', series:'', category:'random', url:'photos/img%20(29).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'p019', title:'Spiritual Realm Walker', series:'Spiritual Realm Walker', category:'poster', url:'photos/poster%20(19).jpg', ratio:0.5625, tags:['poster','spiritual realm walker'], description:'' },
+    { id:'r030', title:'', series:'', category:'random', url:'photos/img%20(30).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r031', title:'', series:'', category:'random', url:'photos/img%20(31).jpg', ratio:1.78, tags:[], description:'' },
 
-    { id:'p008', title:'Ye Fan — Holy Body', series:'Perfect World',
-      category:'character', url:'https://picsum.photos/seed/yefan8/900/1600', ratio:0.5625,
-      tags:['ye fan','perfect world','holy body','character'],
-      description:'Ye Fan, the young Holy Body.' },
+    // --- 32–40 ---
+    { id:'r032', title:'', series:'', category:'random', url:'photos/img%20(32).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r033', title:'', series:'', category:'random', url:'photos/img%20(33).jpg', ratio:1, tags:[], description:'' },
+    { id:'r034', title:'Wang Lin', series:'Renegade Immortal', category:'character', url:'photos/img%20(34).jpg', ratio:0.5625, tags:['wang lin','renegade immortal','character'], description:'' },
+    { id:'r035', title:'Liu Shen', series:'Perfect World', category:'character', url:'photos/img%20(35).jpg', ratio:0.5625, tags:['liu shen','perfect world','character'], description:'' },
+    { id:'r036', title:'', series:'', category:'random', url:'photos/img%20(36).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'r037', title:'', series:'', category:'random', url:'photos/img%20(37).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r038', title:'', series:'', category:'random', url:'photos/img%20(38).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r039', title:'', series:'', category:'random', url:'photos/img%20(39).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r040', title:'', series:'', category:'random', url:'photos/img%20(40).jpg', ratio:1, tags:[], description:'' },
 
-    // ============ CREATURES (mixed ratios) ============
-    { id:'p010', title:'Heavenly Serpent', series:'Battle Through the Heavens',
-      category:'creature', url:'https://picsum.photos/seed/serpent10/900/1200', ratio:0.75,
-      tags:['serpent','creature','battle through the heavens','snake'],
-      description:'The ancient Heavenly Serpent.' },
+    // --- 41–50 ---
+    { id:'r041', title:'', series:'', category:'random', url:'photos/img%20(41).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r042', title:'', series:'', category:'random', url:'photos/img%20(42).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'r043', title:'', series:'', category:'random', url:'photos/img%20(43).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r044', title:'', series:'', category:'random', url:'photos/img%20(44).jpg', ratio:1, tags:[], description:'' },
+    { id:'r045', title:'', series:'', category:'random', url:'photos/img%20(45).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r046', title:'', series:'', category:'random', url:'photos/img%20(46).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r047', title:'', series:'', category:'random', url:'photos/img%20(47).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'r048', title:'', series:'', category:'random', url:'photos/img%20(48).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r049', title:'', series:'', category:'random', url:'photos/img%20(49).jpg', ratio:1, tags:[], description:'' },
+    { id:'r050', title:'Wu Jianwu (无琴)', series:'Beyond Time', category:'character', url:'photos/img%20(50).jpg', ratio:0.5625, tags:['wu jianwu','beyond time','character'], description:'' },
 
-    { id:'p011', title:'Fire Wolf King', series:'Soul Land',
-      category:'creature', url:'https://picsum.photos/seed/firewolf11/1000/1000', ratio:1,
-      tags:['fire wolf','creature','soul land','wolf'],
-      description:'The Fire Wolf King spirit beast.' },
+    // --- 51–60 ---
+    { id:'r051', title:'', series:'', category:'random', url:'photos/img%20(51).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r052', title:'', series:'', category:'random', url:'photos/img%20(52).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r053', title:'', series:'', category:'random', url:'photos/img%20(53).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r054', title:'', series:'', category:'random', url:'photos/img%20(54).jpg', ratio:1, tags:[], description:'' },
+    { id:'r055', title:'', series:'', category:'random', url:'photos/img%20(55).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'r056', title:'', series:'', category:'random', url:'photos/img%20(56).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r057', title:'', series:'', category:'random', url:'photos/img%20(57).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r058', title:'', series:'', category:'random', url:'photos/img%20(58).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r059', title:'', series:'', category:'random', url:'photos/img%20(59).jpg', ratio:1, tags:[], description:'' },
+    { id:'r060', title:'', series:'', category:'random', url:'photos/img%20(60).jpg', ratio:1.33, tags:[], description:'' },
 
-    { id:'p012', title:'Phoenix Spirit', series:'Perfect World',
-      category:'creature', url:'https://picsum.photos/seed/phoenix12/1200/900', ratio:1.33,
-      tags:['phoenix','creature','perfect world','bird'],
-      description:'The blazing Phoenix Spirit.' },
+    // --- 61–70 ---
+    { id:'r061', title:'', series:'', category:'random', url:'photos/img%20(61).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r062', title:'', series:'', category:'random', url:'photos/img%20(62).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r063', title:'', series:'', category:'random', url:'photos/img%20(63).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r064', title:'', series:'', category:'random', url:'photos/img%20(64).jpg', ratio:1, tags:[], description:'' },
+    { id:'r065', title:'', series:'', category:'random', url:'photos/img%20(65).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'r066', title:'', series:'', category:'random', url:'photos/img%20(66).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r067', title:'', series:'', category:'random', url:'photos/img%20(67).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r068', title:'', series:'', category:'random', url:'photos/img%20(68).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r069', title:'', series:'', category:'random', url:'photos/img%20(69).jpg', ratio:1, tags:[], description:'' },
+    { id:'r070', title:'', series:'', category:'random', url:'photos/img%20(70).jpg', ratio:1.33, tags:[], description:'' },
 
-    { id:'p013', title:'Nine-Tailed Fox', series:'Jade Dynasty',
-      category:'creature', url:'https://picsum.photos/seed/ninetail13/900/1200', ratio:0.75,
-      tags:['nine tailed fox','creature','jade dynasty','fox'],
-      description:'The Nine-Tailed Fox spirit.' },
+    // --- 71–80 ---
+    { id:'r071', title:'', series:'', category:'random', url:'photos/img%20(71).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r072', title:'', series:'', category:'random', url:'photos/img%20(72).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r073', title:'', series:'', category:'random', url:'photos/img%20(73).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r074', title:'', series:'', category:'random', url:'photos/img%20(74).jpg', ratio:1, tags:[], description:'' },
+    { id:'r075', title:'Queen Medusa', series:'Battle Through the Heavens', category:'character', url:'photos/img%20(75).jpg', ratio:0.5625, tags:['queen medusa','battle through the heavens','character'], description:'' },
+    { id:'r076', title:'', series:'', category:'random', url:'photos/img%20(76).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'r077', title:'', series:'', category:'random', url:'photos/img%20(77).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r078', title:'', series:'', category:'random', url:'photos/img%20(78).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r079', title:'', series:'', category:'random', url:'photos/img%20(79).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r080', title:'Gu Xuner', series:'Battle Through the Heavens', category:'character', url:'photos/img%20(80).jpg', ratio:0.5625, tags:['gu xuner','battle through the heavens','character'], description:'' },
 
-    { id:'p014', title:'Azure Dragon', series:'Soul Land',
-      category:'creature', url:'https://picsum.photos/seed/azuredragon14/1000/1000', ratio:1,
-      tags:['azure dragon','creature','soul land','dragon'],
-      description:'The Azure Dragon spirit.' },
+    // --- 81–94 ---
+    { id:'r081', title:'', series:'', category:'random', url:'photos/img%20(81).jpg', ratio:1, tags:[], description:'' },
+    { id:'r082', title:'', series:'', category:'random', url:'photos/img%20(82).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'r083', title:'', series:'', category:'random', url:'photos/img%20(83).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r084', title:'', series:'', category:'random', url:'photos/img%20(84).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r085', title:'Yun Yun', series:'Battle Through the Heavens', category:'character', url:'photos/img%20(85).jpg', ratio:0.5625, tags:['yun yun','battle through the heavens','character'], description:'' },
+    { id:'r086', title:'', series:'', category:'random', url:'photos/img%20(86).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r087', title:'', series:'', category:'random', url:'photos/img%20(87).jpg', ratio:1, tags:[], description:'' },
+    { id:'r088', title:'', series:'', category:'random', url:'photos/img%20(88).jpg', ratio:1.33, tags:[], description:'' },
+    { id:'r089', title:'', series:'', category:'random', url:'photos/img%20(89).jpg', ratio:0.5625, tags:[], description:'' },
+    { id:'r090', title:'Han Yu', series:'Battle Through the Heavens', category:'character', url:'photos/img%20(90).jpg', ratio:0.5625, tags:['han yu','battle through the heavens','character'], description:'' },
+    { id:'r091', title:'', series:'', category:'random', url:'photos/img%20(91).jpg', ratio:1.78, tags:[], description:'' },
+    { id:'r092', title:'', series:'', category:'random', url:'photos/img%20(92).jpg', ratio:0.75, tags:[], description:'' },
+    { id:'r093', title:'Yun Wangshu', series:'Gu An', category:'character', url:'photos/img%20(93).jpg', ratio:0.5625, tags:['yun wangshu','gu an','character'], description:'' },
+    { id:'r094', title:'', series:'', category:'random', url:'photos/img%20(94).jpg', ratio:1, tags:[], description:'' },
 
-    // ============ SCENES (mixed ratios — mostly 16:9) ============
-    { id:'p020', title:'Flame Mountain', series:'Battle Through the Heavens',
-      category:'scene', url:'https://picsum.photos/seed/flamemtn20/1600/900', ratio:1.78,
-      tags:['flame mountain','scene','battle through the heavens','fire'],
-      description:'The burning Flame Mountain.' },
+    // --- 95, 97, 98 (⚠️ check these filenames exist) ---
+    { id:'r095', title:'Zi Yan', series:'Battle Through the Heavens', category:'character', url:'photos/img%20(95).jpg', ratio:0.5625, tags:['zi yan','battle through the heavens','character'], description:'' },
+    { id:'r097', title:'Guan Ya', series:'Spiritual Realm Walker', category:'character', url:'photos/img%20(97).jpg', ratio:0.5625, tags:['guan ya','spiritual realm walker','character'], description:'' },
+    { id:'r098', title:'Han Ya', series:'Gu An', category:'character', url:'photos/img%20(98).jpg', ratio:0.5625, tags:['han ya','gu an','character'], description:'' },
 
-    { id:'p021', title:'Spirit Hall', series:'Soul Land',
-      category:'scene', url:'https://picsum.photos/seed/spirithall21/1200/900', ratio:1.33,
-      tags:['spirit hall','scene','soul land','hall'],
-      description:'The grand Spirit Hall.' },
-
-    { id:'p022', title:'Immortal Mountain', series:'Renegade Immortal',
-      category:'scene', url:'https://picsum.photos/seed/immortalm22/1600/900', ratio:1.78,
-      tags:['immortal mountain','scene','renegade immortal','mountain'],
-      description:'The immortal mountains in mist.' },
-
-    { id:'p023', title:'Heavenly Gate', series:'Perfect World',
-      category:'scene', url:'https://picsum.photos/seed/heavengate23/1000/1000', ratio:1,
-      tags:['heavenly gate','scene','perfect world','gate'],
-      description:'The gate to the heavens opens.' },
-
-    { id:'p024', title:'Blue Lotus Pond', series:'Jade Dynasty',
-      category:'scene', url:'https://picsum.photos/seed/lotuspond24/1200/900', ratio:1.33,
-      tags:['blue lotus','scene','jade dynasty','pond'],
-      description:'The Blue Lotus Pond at dawn.' },
-
-    { id:'p025', title:'Starry Void', series:'Soul Land',
-      category:'scene', url:'https://picsum.photos/seed/starryvoid25/1600/900', ratio:1.78,
-      tags:['starry void','scene','soul land','space'],
-      description:'The starry void above the Spirit Realm.' },
-
-    { id:'p026', title:'Battlefield at Dusk', series:'Battle Through the Heavens',
-      category:'scene', url:'https://picsum.photos/seed/battlefield26/1600/900', ratio:1.78,
-      tags:['battlefield','scene','battle through the heavens','war'],
-      description:'The battlefield under a crimson sky.' },
-
-    // ============ COSPLAY (all 9:16) ============
-    { id:'p030', title:'Xiao Yan Cosplay', series:'Battle Through the Heavens',
-      category:'cosplay', url:'https://picsum.photos/seed/cosxiaoyan30/900/1600', ratio:0.5625,
-      tags:['cosplay','xiao yan','battle through the heavens','costume'],
-      description:'Cosplay of Xiao Yan in Flame Emperor attire.' },
-
-    { id:'p031', title:'Medusa Cosplay', series:'Battle Through the Heavens',
-      category:'cosplay', url:'https://picsum.photos/seed/cosmedusa31/900/1600', ratio:0.5625,
-      tags:['cosplay','medusa','battle through the heavens','costume'],
-      description:'Cosplay of Medusa, the Snake Empress.' },
-
-    { id:'p032', title:'Tang San Cosplay', series:'Soul Land',
-      category:'cosplay', url:'https://picsum.photos/seed/costangsan32/900/1600', ratio:0.5625,
-      tags:['cosplay','tang san','soul land','costume'],
-      description:'Cosplay of Tang San with Asura arms.' },
-
-    { id:'p033', title:'Fox Spirit Cosplay', series:'Jade Dynasty',
-      category:'cosplay', url:'https://picsum.photos/seed/cosfox33/900/1600', ratio:0.5625,
-      tags:['cosplay','fox spirit','jade dynasty','costume'],
-      description:'Cosplay of the Nine-Tailed Fox.' },
-
-    // ============ POSTERS (all 9:16) ============
-    { id:'p040', title:'Battle Through the Heavens — Poster', series:'Battle Through the Heavens',
-      category:'poster', url:'https://picsum.photos/seed/posterbtth40/900/1600', ratio:0.5625,
-      tags:['poster','battle through the heavens','series'],
-      description:'Series poster for Battle Through the Heavens.' },
-
-    { id:'p041', title:'Soul Land — Poster', series:'Soul Land',
-      category:'poster', url:'https://picsum.photos/seed/postersoul41/900/1600', ratio:0.5625,
-      tags:['poster','soul land','series'],
-      description:'Series poster for Soul Land.' },
-
-    { id:'p042', title:'Perfect World — Poster', series:'Perfect World',
-      category:'poster', url:'https://picsum.photos/seed/posterpw42/900/1600', ratio:0.5625,
-      tags:['poster','perfect world','series'],
-      description:'Series poster for Perfect World.' },
-
-    { id:'p043', title:'Renegade Immortal — Poster', series:'Renegade Immortal',
-      category:'poster', url:'https://picsum.photos/seed/posterri43/900/1600', ratio:0.5625,
-      tags:['poster','renegade immortal','series'],
-      description:'Series poster for Renegade Immortal.' },
-
-    { id:'p044', title:'Jade Dynasty — Poster', series:'Jade Dynasty',
-      category:'poster', url:'https://picsum.photos/seed/posterjd44/900/1600', ratio:0.5625,
-      tags:['poster','jade dynasty','series'],
-      description:'Series poster for Jade Dynasty.' },
-
-    { id:'p045', title:'Throne of Seal — Poster', series:'Throne of Seal',
-      category:'poster', url:'https://picsum.photos/seed/posterthrone45/900/1600', ratio:0.5625,
-      tags:['poster','throne of seal','series'],
-      description:'Series poster for Throne of Seal.' },
-
-    // ============ GIFs ============
-    { id:'p050', title:'Flame Burst (GIF)', series:'Battle Through the Heavens',
-      category:'gif', url:'https://picsum.photos/seed/gifflame50/1000/1000', ratio:1,
-      tags:['gif','flame','battle through the heavens','animation'],
-      description:'Animated flame burst. (Replace with a .gif in ./photos/)' },
+    // ============================================================
+    // POSTERS (also in Series section) — poster (1)–(19)
+    // ============================================================
+    { id:'s001', title:'Tale of Herding Gods', series:'Tale of Herding Gods', category:'poster', url:'photos/poster%20(1).jpg', ratio:0.5625, tags:['poster','tale of herding gods'], description:'' },
+    { id:'s002', title:'The Guardian of Daxia', series:'The Guardian of Daxia', category:'poster', url:'photos/poster%20(2).jpg', ratio:0.5625, tags:['poster','the guardian of daxia'], description:'' },
+    { id:'s003', title:'Tale of Herding Gods', series:'Tale of Herding Gods', category:'poster', url:'photos/poster%20(3).jpg', ratio:0.5625, tags:['poster','tale of herding gods'], description:'' },
+    { id:'s004', title:'Beyond Time', series:'Beyond Time', category:'poster', url:'photos/poster%20(4).jpg', ratio:0.5625, tags:['poster','beyond time'], description:'' },
+    { id:'s005', title:'Beyond Time', series:'Beyond Time', category:'poster', url:'photos/poster%20(5).jpg', ratio:0.5625, tags:['poster','beyond time'], description:'' },
+    { id:'s006', title:'Swords of Coming', series:'Swords of Coming', category:'poster', url:'photos/poster%20(6).jpg', ratio:0.5625, tags:['poster','swords of coming'], description:'' },
+    { id:'s007', title:'Tomb of Fallen God', series:'Tomb of Fallen God', category:'poster', url:'photos/poster%20(7).jpg', ratio:0.5625, tags:['poster','tomb of fallen god'], description:'' },
+    { id:'s008', title:'Walking the Way All Alone', series:'Walking the Way All Alone', category:'poster', url:'photos/poster%20(8).jpg', ratio:0.5625, tags:['poster','walking the way all alone'], description:'' },
+    { id:'s009', title:'Martial Universe', series:'Martial Universe', category:'poster', url:'photos/poster%20(9).jpg', ratio:0.5625, tags:['poster','martial universe'], description:'' },
+    { id:'s010', title:'Ascending on a Chosen Day', series:'Ascending on a Chosen Day', category:'poster', url:'photos/poster%20(10).jpg', ratio:0.5625, tags:['poster','ascending on a chosen day'], description:'' },
+    { id:'s011', title:'One Slash Through the Heavens (Gu An)', series:'One Slash Through the Heavens', category:'poster', url:'photos/poster%20(11).jpg', ratio:0.5625, tags:['poster','one slash through the heavens','gu an'], description:'' },
+    { id:'s012', title:'One Slash Through the Heavens (Gu An)', series:'One Slash Through the Heavens', category:'poster', url:'photos/poster%20(12).jpg', ratio:0.5625, tags:['poster','one slash through the heavens','gu an'], description:'' },
+    { id:'s013', title:'The Demon Hunter (Season 2)', series:'The Demon Hunter', category:'poster', url:'photos/poster%20(13).jpg', ratio:0.5625, tags:['poster','the demon hunter','season 2'], description:'' },
+    { id:'s014', title:'One Slash Through the Heavens (Gu An)', series:'One Slash Through the Heavens', category:'poster', url:'photos/poster%20(14).jpg', ratio:0.5625, tags:['poster','one slash through the heavens','gu an'], description:'' },
+    { id:'s015', title:'One Slash Through the Heavens (Gu An)', series:'One Slash Through the Heavens', category:'poster', url:'photos/poster%20(15).jpg', ratio:0.5625, tags:['poster','one slash through the heavens','gu an'], description:'' },
+    { id:'s016', title:'Beyond Time', series:'Beyond Time', category:'poster', url:'photos/poster%20(16).jpg', ratio:0.5625, tags:['poster','beyond time'], description:'' },
+    { id:'s017', title:'My Senior Brother Is Too Steady (Big Brother)', series:'My Senior Brother Is Too Steady', category:'poster', url:'photos/poster%20(17).jpg', ratio:0.5625, tags:['poster','my senior brother is too steady','big brother'], description:'' },
+    { id:'s018', title:'Ascending on a Chosen Day', series:'Ascending on a Chosen Day', category:'poster', url:'photos/poster%20(18).jpg', ratio:0.5625, tags:['poster','ascending on a chosen day'], description:'' },
+    { id:'s019', title:'Spiritual Realm Walker', series:'Spiritual Realm Walker', category:'poster', url:'photos/poster%20(19).jpg', ratio:0.5625, tags:['poster','spiritual realm walker'], description:'' },
   ],
 
   series: [
-    'Battle Through the Heavens','Soul Land','Soul Land 2','Perfect World',
-    'Renegade Immortal','Jade Dynasty','Throne of Seal','The Legend of Zhuque'
+    'Tale of Herding Gods','The Guardian of Daxia','Beyond Time','Swords of Coming',
+    'Tomb of Fallen God','Walking the Way All Alone','Martial Universe','Ascending on a Chosen Day',
+    'One Slash Through the Heavens','The Demon Hunter','My Senior Brother Is Too Steady',
+    'Spiritual Realm Walker','Battle Through the Heavens','Renegade Immortal','Perfect World','Gu An'
   ]
 };
