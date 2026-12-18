@@ -141,7 +141,7 @@
   function renderFeatured() {
     const carousel = $('#featuredCarousel');
     carousel.innerHTML = '';
-    const featured = PHOTOS.filter(p => p.category === 'character' || p.category === 'scene').slice(0, 10);
+    const featured = PHOTOS.filter(p => p.category === 'character' || p.category === 'random').slice(0, 10);
     featured.forEach(p => {
       const card = el('div', {
         class: 'carousel-card',
@@ -213,7 +213,7 @@
   function renderFilters() {
     const filters = $('#filters');
     filters.innerHTML = '';
-    const cats = ['all', 'character', 'creature', 'scene', 'cosplay', 'poster', 'gif'];
+    const cats = ['all', 'random', 'character', 'poster'];
     cats.forEach(cat => {
       const btn = el('button', {
         class: 'filter-chip' + (state.category === cat ? ' active' : ''),
@@ -454,7 +454,7 @@
     const toggle = $('#autoScrollToggle');
     let scrollDir = 1;
     let lastTs = 0;
-    const speed = 0.06; // px per ms
+    const speed = 0.12; // px per ms
 
     function tick(ts) {
       if (state.autoScroll && carousel) {
