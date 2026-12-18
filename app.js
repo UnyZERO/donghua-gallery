@@ -114,7 +114,7 @@
     const wrap = $('#heroTags');
     if (!wrap) return;
     wrap.innerHTML = '';
-    const popular = ['Tale of Herding Gods', 'Beyond Time', 'One Slash Through the Heavens', 'Battle Through the Heavens', 'Poster'];
+    const popular = ['Battle Through the Heavens', 'Soul Land', 'Perfect World', 'Cosplay', 'Poster'];
     popular.forEach(label => {
       wrap.appendChild(el('button', {
         class: 'chip',
@@ -203,6 +203,7 @@
         'data-photo-id': p.id,
         onclick: () => openDetail(p.id)
       });
+<<<<<<< HEAD
       item.style.aspectRatio = p.ratio || 1;
 
       const img = el('img', { src: p.url, alt: p.title, loading: 'lazy' });
@@ -213,6 +214,10 @@
       });
 
       item.appendChild(img);
+=======
+      item.style.aspectRatio = p.ratio;
+      item.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
+>>>>>>> parent of bb56dd3 (Modify popular tags and enhance image aspect ratio)
       item.appendChild(el('span', { class: 'masonry-item__cat', text: p.category }));
       item.appendChild(el('div', {
         class: 'masonry-item__overlay',
