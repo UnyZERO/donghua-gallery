@@ -5,10 +5,6 @@
 window.DONGHUA_DATA = {
   photos: [
 
-    // ============================================================
-    // RANDOM PHOTOS (img 1–98) — shuffled with posters mixed in
-    // ============================================================
-
     // --- 1–10 ---
     { id:'r001', title:'', series:'', category:'random', url:'assets/Photos/img%20(1).jpg', ratio:0.75, tags:[], description:'' },
     { id:'r002', title:'', series:'', category:'random', url:'assets/Photos/img%20(2).jpg', ratio:1, tags:[], description:'' },
@@ -21,7 +17,7 @@ window.DONGHUA_DATA = {
     { id:'r009', title:'', series:'', category:'random', url:'assets/Photos/img%20(9).jpg', ratio:1.78, tags:[], description:'' },
     { id:'r010', title:'', series:'', category:'random', url:'assets/Photos/img%20(10).jpg', ratio:0.75, tags:[], description:'' },
 
-    // --- 11–20 (with posters 1–10 mixed in) ---
+    // --- 11–20 ---
     { id:'r011', title:'', series:'', category:'random', url:'assets/Photos/img%20(11).jpg', ratio:1, tags:[], description:'' },
     { id:'p001', title:'Tale of Herding Gods', series:'Tale of Herding Gods', category:'poster', url:'assets/Photos/poster%20(1).jpg', ratio:0.5625, tags:['poster','tale of herding gods'], description:'' },
     { id:'r012', title:'', series:'', category:'random', url:'assets/Photos/img%20(12).jpg', ratio:0.5625, tags:[], description:'' },
@@ -149,9 +145,7 @@ window.DONGHUA_DATA = {
     { id:'r097', title:'Guan Ya', series:'Spiritual Realm Walker', category:'character', url:'assets/Photos/img%20(97).jpg', ratio:0.5625, tags:['guan ya','spiritual realm walker','character'], description:'' },
     { id:'r098', title:'Han Ya', series:'Gu An', category:'character', url:'assets/Photos/img%20(98).jpg', ratio:0.5625, tags:['han ya','gu an','character'], description:'' },
 
-    // ============================================================
-    // POSTERS (also in Series section) — poster (1)–(19)
-    // ============================================================
+    // --- POSTERS (Series section) ---
     { id:'s001', title:'Tale of Herding Gods', series:'Tale of Herding Gods', category:'poster', url:'assets/Photos/poster%20(1).jpg', ratio:0.5625, tags:['poster','tale of herding gods'], description:'' },
     { id:'s002', title:'The Guardian of Daxia', series:'The Guardian of Daxia', category:'poster', url:'assets/Photos/poster%20(2).jpg', ratio:0.5625, tags:['poster','the guardian of daxia'], description:'' },
     { id:'s003', title:'Tale of Herding Gods', series:'Tale of Herding Gods', category:'poster', url:'assets/Photos/poster%20(3).jpg', ratio:0.5625, tags:['poster','tale of herding gods'], description:'' },
