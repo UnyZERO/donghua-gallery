@@ -437,7 +437,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   gap: 1.2rem;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   scroll-padding: 1rem;
   padding-bottom: 0.8rem;
   scrollbar-width: thin;
