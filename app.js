@@ -114,7 +114,7 @@
   function renderHeroTags() {
     const wrap = $('#heroTags');
     wrap.innerHTML = '';
-    const popular = ['Battle Through the Heavens', 'Soul Land', 'Perfect World', 'Cosplay', 'Poster'];
+    const popular = ['Tale of Herding Gods', 'Beyond Time', 'One Slash Through the Heavens', 'Battle Through the Heavens', 'Poster'];
     popular.forEach(label => {
       wrap.appendChild(el('button', {
         class: 'chip',
@@ -199,7 +199,15 @@
         onclick: () => openDetail(p.id)
       });
       item.style.aspectRatio = p.ratio;
-      item.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
+
+      const img = el('img', { src: p.url, alt: p.title, loading: 'lazy' });
+      img.addEventListener('load', () => {
+        if (img.naturalWidth && img.naturalHeight) {
+          item.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+        }
+      });
+
+      item.appendChild(img);
       item.appendChild(el('span', { class: 'masonry-item__cat', text: p.category }));
       item.appendChild(el('div', {
         class: 'masonry-item__overlay',
