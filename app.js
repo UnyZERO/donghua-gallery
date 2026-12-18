@@ -2,8 +2,8 @@
   'use strict';
 
   const DATA = window.DONGHUA_DATA || { photos: [], series: [] };
-  const PHOTOS = DATA.photos;
-  const SERIES = DATA.series;
+  const PHOTOS = DATA.photos || [];
+  const SERIES = DATA.series || [];
 
   const $  = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -16,7 +16,6 @@
     favorites: loadFavorites()
   };
 
-  // ---------- Favorites (localStorage, graceful) ----------
   function loadFavorites() {
     try { return new Set(JSON.parse(localStorage.getItem('hd_favorites') || '[]')); }
     catch { return new Set(); }
@@ -26,7 +25,6 @@
     catch {}
   }
 
-  // ---------- Utility ----------
   const byId = (id) => PHOTOS.find(p => p.id === id);
   const byCategory = (cat) => cat === 'all' ? PHOTOS : PHOTOS.filter(p => p.category === cat);
 
@@ -100,6 +98,7 @@
   let toastTimer;
   function toast(msg) {
     const t = $('#toast');
+    if (!t) return;
     t.textContent = msg;
     t.hidden = false;
     requestAnimationFrame(() => t.classList.add('show'));
@@ -113,6 +112,7 @@
   // ---------- Render: Hero tags ----------
   function renderHeroTags() {
     const wrap = $('#heroTags');
+    if (!wrap) return;
     wrap.innerHTML = '';
     const popular = ['Tale of Herding Gods', 'Beyond Time', 'One Slash Through the Heavens', 'Battle Through the Heavens', 'Poster'];
     popular.forEach(label => {
@@ -133,13 +133,16 @@
 
   // ---------- Render: Stats ----------
   function renderStats() {
-    $('#statPhotos').textContent = PHOTOS.length;
-    $('#statSeries').textContent = SERIES.length;
+    const pEl = $('#statPhotos');
+    const sEl = $('#statSeries');
+    if (pEl) pEl.textContent = PHOTOS.length;
+    if (sEl) sEl.textContent = SERIES.length;
   }
 
   // ---------- Render: Featured carousel ----------
   function renderFeatured() {
     const carousel = $('#featuredCarousel');
+    if (!carousel) return;
     carousel.innerHTML = '';
     const featured = PHOTOS.filter(p => p.category === 'character' || p.category === 'random').slice(0, 10);
     featured.forEach(p => {
@@ -151,7 +154,7 @@
       card.appendChild(el('img', { src: p.url, alt: p.title, loading: 'lazy' }));
       card.appendChild(el('div', {
         class: 'carousel-card__label',
-        html: `${p.title}<small>${p.series}</small>`
+        html: `${escapeHtml(p.title)}<small>${escapeHtml(p.series)}</small>`
       }));
       carousel.appendChild(card);
     });
@@ -160,6 +163,7 @@
   // ---------- Render: Characters ----------
   function renderCharacters() {
     const grid = $('#characterGrid');
+    if (!grid) return;
     grid.innerHTML = '';
     const chars = PHOTOS.filter(p => p.category === 'character');
     chars.forEach(p => {
@@ -181,16 +185,17 @@
   function renderGallery() {
     const masonry = $('#masonry');
     const empty = $('#galleryEmpty');
+    if (!masonry) return;
     masonry.innerHTML = '';
 
     let list = byCategory(state.category);
     list = searchPhotos(state.query, list);
 
     if (!list.length) {
-      empty.hidden = false;
+      if (empty) empty.hidden = false;
       return;
     }
-    empty.hidden = true;
+    if (empty) empty.hidden = true;
 
     list.forEach(p => {
       const item = el('div', {
@@ -198,7 +203,7 @@
         'data-photo-id': p.id,
         onclick: () => openDetail(p.id)
       });
-      item.style.aspectRatio = p.ratio;
+      item.style.aspectRatio = p.ratio || 1;
 
       const img = el('img', { src: p.url, alt: p.title, loading: 'lazy' });
       img.addEventListener('load', () => {
@@ -220,6 +225,7 @@
   // ---------- Render: Filters ----------
   function renderFilters() {
     const filters = $('#filters');
+    if (!filters) return;
     filters.innerHTML = '';
     const cats = ['all', 'random', 'character', 'poster'];
     cats.forEach(cat => {
@@ -240,6 +246,7 @@
   // ---------- Render: Series posters ----------
   function renderPosters() {
     const row = $('#posterRow');
+    if (!row) return;
     row.innerHTML = '';
     const posters = PHOTOS.filter(p => p.category === 'poster');
     posters.forEach(p => {
@@ -261,18 +268,32 @@
   }
 
   // ---------- Detail overlay ----------
+  function applyDetailLayoutByRatio(ar) {
+    const overlay = $('#detailOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('is-wide', 'is-strip');
+    if (ar >= 2.2) overlay.classList.add('is-strip');
+    else if (ar >= 1.2) overlay.classList.add('is-wide');
+  }
+
   function openDetail(id, push = true) {
     const p = byId(id);
     if (!p) return;
     state.detailId = id;
 
     const overlay = $('#detailOverlay');
-    overlay.classList.remove('is-wide', 'is-strip');
-    if (p.ratio >= 2.2) overlay.classList.add('is-strip');
-    else if (p.ratio >= 1.2) overlay.classList.add('is-wide');
+    applyDetailLayoutByRatio(p.ratio || 1);
 
-    $('#detailImage').src = p.url;
-    $('#detailImage').alt = p.title;
+    const detailImg = $('#detailImage');
+    detailImg.src = p.url;
+    detailImg.alt = p.title;
+    detailImg.onload = () => {
+      if (detailImg.naturalWidth && detailImg.naturalHeight) {
+        applyDetailLayoutByRatio(detailImg.naturalWidth / detailImg.naturalHeight);
+      }
+    };
+    detailImg.dataset.photoId = id;
+
     $('#detailTitle').textContent = p.title;
     $('#detailSeries').textContent = p.series;
     $('#detailDesc').textContent = p.description || '';
@@ -301,8 +322,6 @@
     const favBtn = $('#detailFavBtn');
     updateFavBtn(favBtn, id);
 
-    $('#detailImage').dataset.photoId = id;
-
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
 
@@ -322,6 +341,11 @@
     });
     const img = el('img', { src: p.url, alt: p.title, loading: 'lazy' });
     img.style.aspectRatio = p.ratio || 1;
+    img.addEventListener('load', () => {
+      if (img.naturalWidth && img.naturalHeight) {
+        img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+      }
+    });
     card.appendChild(img);
     return card;
   }
@@ -336,6 +360,7 @@
   }
 
   function updateFavBtn(btn, id) {
+    if (!btn) return;
     if (state.favorites.has(id)) {
       btn.textContent = '♥ Saved';
     } else {
@@ -360,27 +385,29 @@
     contextMenu.hidden = false;
   });
 
-  document.addEventListener('click', () => { contextMenu.hidden = true; });
-  document.addEventListener('scroll', () => { contextMenu.hidden = true; }, { passive: true });
-  window.addEventListener('resize', () => { contextMenu.hidden = true; });
+  document.addEventListener('click', () => { if (contextMenu) contextMenu.hidden = true; });
+  document.addEventListener('scroll', () => { if (contextMenu) contextMenu.hidden = true; }, { passive: true });
+  window.addEventListener('resize', () => { if (contextMenu) contextMenu.hidden = true; });
 
-  contextMenu.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-action]');
-    if (!btn || !contextTarget) return;
-    const action = btn.dataset.action;
-    const p = byId(contextTarget);
-    contextMenu.hidden = true;
-    if (!p) return;
+  if (contextMenu) {
+    contextMenu.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn || !contextTarget) return;
+      const action = btn.dataset.action;
+      const p = byId(contextTarget);
+      contextMenu.hidden = true;
+      if (!p) return;
 
-    switch (action) {
-      case 'copy':     copyImage(p); break;
-      case 'download': downloadImage(p); break;
-      case 'favorite': toggleFavorite(p); break;
-      case 'open':     openDetail(p.id); break;
-      case 'share':    sharePhoto(p); break;
-      case 'info':     toast(`${p.title} — ${p.series}`); break;
-    }
-  });
+      switch (action) {
+        case 'copy':     copyImage(p); break;
+        case 'download': downloadImage(p); break;
+        case 'favorite': toggleFavorite(p); break;
+        case 'open':     openDetail(p.id); break;
+        case 'share':    sharePhoto(p); break;
+        case 'info':     toast(`${p.title} — ${p.series}`); break;
+      }
+    });
+  }
 
   async function copyImage(p) {
     try {
@@ -390,7 +417,6 @@
       await navigator.clipboard.write([new ClipboardItem({ [type]: blob })]);
       toast('Image copied to clipboard ✓');
     } catch (err) {
-      // Fallback: copy URL
       try {
         await navigator.clipboard.writeText(p.url);
         toast('Image URL copied ✓');
@@ -403,7 +429,7 @@
   function downloadImage(p) {
     const a = document.createElement('a');
     a.href = p.url;
-    a.download = (p.id + '_' + p.title.replace(/\s+/g, '_') + '.jpg');
+    a.download = (p.id + '_' + (p.title || 'photo').replace(/\s+/g, '_') + '.jpg');
     a.target = '_blank';
     a.rel = 'noopener';
     document.body.appendChild(a);
@@ -441,30 +467,33 @@
   function setupSearch() {
     const input = $('#searchInput');
     const clear = $('#searchClear');
+    if (!input) return;
 
     const update = () => {
       state.query = input.value;
-      clear.hidden = !input.value;
+      if (clear) clear.hidden = !input.value;
       renderGallery();
     };
     input.addEventListener('input', update);
-    clear.addEventListener('click', () => {
-      input.value = '';
-      state.query = '';
-      clear.hidden = true;
-      renderGallery();
-      input.focus();
-    });
+    if (clear) {
+      clear.addEventListener('click', () => {
+        input.value = '';
+        state.query = '';
+        clear.hidden = true;
+        renderGallery();
+        input.focus();
+      });
+    }
 
-    // Enter scrolls to gallery
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
-        document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+        const gallery = document.getElementById('gallery');
+        if (gallery) gallery.scrollIntoView({ behavior: 'smooth' });
       }
     });
   }
 
-  // ---------- Auto-scroll carousel ----------
+  // ---------- Auto-scroll carousel (never pauses on hover/scroll) ----------
   function setupAutoScroll() {
     const carousel = $('#featuredCarousel');
     const toggle = $('#autoScrollToggle');
@@ -473,10 +502,10 @@
     let scrollDir = 1;
     let lastTs = 0;
     let pos = carousel.scrollLeft;
-    const speed = 0.065; // px per ms
+    const speed = 0.065;
 
     function syncToggle() {
-      toggle.setAttribute('aria-pressed', state.autoScroll);
+      toggle.setAttribute('aria-pressed', String(state.autoScroll));
       toggle.innerHTML = state.autoScroll
         ? '<span class="dot"></span> ⏸ Pause Auto-Scroll'
         : '<span class="dot"></span> ▶ Resume Auto-Scroll';
@@ -487,9 +516,6 @@
       if (!lastTs) lastTs = ts;
       const dt = Math.min(ts - lastTs, 64);
       lastTs = ts;
-
-      const current = carousel.scrollLeft;
-      if (Math.abs(current - pos) > 2) pos = current;
 
       if (state.autoScroll && document.visibilityState === 'visible') {
         const maxScroll = carousel.scrollWidth - carousel.clientWidth;
@@ -510,21 +536,7 @@
     });
   }
 
-    // Pause when user manually scrolls, allow toggling back on
-    carousel.addEventListener('wheel', () => {
-      if (!state.autoScroll) return;
-      state.autoScroll = false;
-      updateToggleUI();
-    }, { passive: true });
-
-    carousel.addEventListener('touchstart', () => {
-      if (!state.autoScroll) return;
-      state.autoScroll = false;
-      updateToggleUI();
-    }, { passive: true });
-  }
-
-  // ---------- Parallax on cutouts ----------
+  // ---------- Parallax ----------
   function setupParallax() {
     const items = $$('[data-parallax]');
     if (!items.length) return;
@@ -566,7 +578,7 @@
     targets.forEach(t => { t.classList.add('reveal'); io.observe(t); });
   }
 
-  // ---------- Header nav smooth scroll ----------
+  // ---------- Smooth scroll ----------
   function setupSmoothScroll() {
     $$('a[href^="#"]').forEach(a => {
       a.addEventListener('click', (e) => {
@@ -580,7 +592,7 @@
     });
   }
 
-  // ---------- Detail close ----------
+  // ---------- Detail events ----------
   function setupDetailEvents() {
     $('#detailClose').addEventListener('click', () => closeDetail());
     $('#detailOverlay').addEventListener('click', (e) => {
@@ -590,7 +602,6 @@
       if (e.key === 'Escape' && !$('#detailOverlay').hidden) closeDetail();
     });
 
-    // Detail actions
     $('#detailOverlay').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]');
       if (!btn || !state.detailId) return;
@@ -603,8 +614,7 @@
       }
     });
 
-    // Handle browser back/forward
-    window.addEventListener('popstate', (e) => {
+    window.addEventListener('popstate', () => {
       const params = new URLSearchParams(location.search);
       const id = params.get('photo');
       if (id) openDetail(id, false);
@@ -614,7 +624,8 @@
 
   // ---------- Init ----------
   function init() {
-    $('#year').textContent = new Date().getFullYear();
+    const y = $('#year');
+    if (y) y.textContent = new Date().getFullYear();
 
     renderStats();
     renderHeroTags();
@@ -631,7 +642,6 @@
     setupSmoothScroll();
     setupDetailEvents();
 
-    // Open detail from URL
     const params = new URLSearchParams(location.search);
     const id = params.get('photo');
     if (id && byId(id)) openDetail(id, false);
